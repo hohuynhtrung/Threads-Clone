@@ -1,6 +1,5 @@
 import httpRequest from "@/utils/httpRequest";
 
-// media: mảng File. Không có file -> JSON, có file -> multipart/form-data
 const buildBody = ({ content, media = [], parent_id }) => {
   if (media.length === 0) {
     const body = { content };
@@ -16,8 +15,8 @@ const buildBody = ({ content, media = [], parent_id }) => {
 };
 
 const postService = {
-  getFeed: async (params) =>
-    (await httpRequest.get("/posts/feed", { params })).data,
+  getFeed: async (params, signal) =>
+    (await httpRequest.get("/posts/feed", { params, signal })).data,
 
   createPost: async (payload) =>
     (await httpRequest.post("/posts", buildBody(payload))).data,
@@ -28,7 +27,6 @@ const postService = {
   getReplies: async (id, params, signal) =>
     (await httpRequest.get(`/posts/${id}/replies`, { params, signal })).data,
 
-  // GIẢ ĐỊNH: reply là bài viết có parent_id. Nếu API khác, chỉ cần sửa hàm này
   createReply: async (postId, { content, media = [] }) =>
     (
       await httpRequest.post(

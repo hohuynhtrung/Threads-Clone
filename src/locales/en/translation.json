@@ -147,5 +147,25 @@
     "notFoundDesc": "This thread may have been deleted or the link is incorrect.",
     "showReplies": "Show replies",
     "showMoreReplies": "Show more replies"
+  },
+  "profile": {
+    "followers": "{{value}} followers",
+    "following": "Following",
+    "noFollowers": "No followers yet",
+    "editProfile": "Edit profile",
+    "viewInsights": "View insights",
+    "message": "Message",
+    "notifications": "Notifications",
+    "tabs": {
+      "threads": "Threads",
+      "replies": "Replies",
+      "media": "Media",
+      "reposts": "Reposts"
+    },
+    "noPosts": "No threads yet.",
+    "postsError": "Couldn't load posts.",
+    "error": "Couldn't load this profile.",
+    "notFoundTitle": "User not found",
+    "notFoundDesc": "This account doesn't exist or the link is incorrect."
   }
 }

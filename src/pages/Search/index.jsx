@@ -5,7 +5,7 @@ function Search() {
   const { t } = useTranslation();
 
   return (
-    <PageContainer title={t("nav.search")}>
+    <PageContainer title={t("Search")}>
       <div className="p-6">Search page</div>
     </PageContainer>
   );

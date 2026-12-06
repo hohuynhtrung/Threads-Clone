@@ -51,6 +51,18 @@ export const initAuth = createAsyncThunk(
   },
 );
 
+export const refreshCurrentUser = createAsyncThunk(
+  "auth/refreshUser",
+  async (_, { rejectWithValue }) => {
+    try {
+      const res = await authService.getCurrentUser();
+      return res.data?.user ?? res.data;
+    } catch (error) {
+      return rejectWithValue(getApiError(error));
+    }
+  },
+);
+
 export const logout = createAsyncThunk("auth/logout", async () => {
   try {
     await authService.logout();
@@ -88,6 +100,10 @@ const authSlice = createSlice({
 
     builder
       .addCase(login.fulfilled, setSession)
+      .addCase(refreshCurrentUser.fulfilled, (state, action) => {
+        if (state.isAuthenticated)
+          state.user = { ...state.user, ...action.payload };
+      })
       .addCase(register.fulfilled, setSession)
       .addCase(initAuth.fulfilled, (state, action) => {
         setSession(state, action);

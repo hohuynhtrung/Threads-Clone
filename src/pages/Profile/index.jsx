@@ -1,13 +1,124 @@
-import { useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
+import PageContainer from "@/components/common/PageContainer";
+import PostSkeleton from "@/components/common/Post/PostSkeleton";
+import { Button } from "@/components/ui/button";
+import { ROUTES } from "@/constants/routes";
 import NotFound from "@/pages/NotFound";
+import Composer from "@/pages/Home/Composer";
+import { refreshCurrentUser } from "@/store/slices/authSlice";
+import { openCreatePost } from "@/store/slices/uiSlice";
+import ProfileActions from "./ProfileActions";
+import ProfileHeader from "./ProfileHeader";
+import ProfilePosts from "./ProfilePosts";
+import ProfileTabs from "./ProfileTabs";
+import usePublicProfile from "./usePublicProfile";
+import useProfilePosts from "./useProfilePosts";
+
+function ProfileBody({ user, isMe }) {
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const [tab, setTab] = useState("threads");
+  const posts = useProfilePosts(user.id);
+
+  return (
+    <>
+      <ProfileHeader user={user} isMe={isMe} />
+      <ProfileTabs value={tab} onChange={setTab} />
+
+      {tab === "threads" ? (
+        <>
+          {isMe && <Composer />}
+          <ProfilePosts posts={posts} />
+        </>
+      ) : (
+        <p className="text-muted-foreground px-6 py-16 text-center text-sm">
+          {t("common.comingSoon")}
+        </p>
+      )}
+    </>
+  );
+}
+
+function ProfileContent({ name }) {
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const currentUser = useSelector((state) => state.auth.user);
+
+  const isMe = currentUser?.username?.toLowerCase() === name.toLowerCase();
+  const { user: otherUser, status, reload } = usePublicProfile(name, !isMe);
+  const user = isMe ? currentUser : otherUser;
+
+  // Hồ sơ của mình: lấy dữ liệu mới nhất từ /auth/user
+  useEffect(() => {
+    if (isMe) dispatch(refreshCurrentUser());
+  }, [isMe, dispatch]);
+
+  const handleBack = () => {
+    if (window.history.state?.idx > 0) navigate(-1);
+    else navigate(ROUTES.HOME);
+  };
+
+  const renderBody = () => {
+    if (!isMe && status === "loading") {
+      return (
+        <>
+          <PostSkeleton />
+          <PostSkeleton />
+        </>
+      );
+    }
+
+    if (!isMe && status === "notFound") {
+      return (
+        <div className="flex flex-col items-center gap-3 px-6 py-16 text-center">
+          <h2 className="text-lg font-semibold">
+            {t("profile.notFoundTitle")}
+          </h2>
+          <p className="text-muted-foreground text-sm">
+            {t("profile.notFoundDesc")}
+          </p>
+          <Button asChild className="rounded-xl">
+            <Link to={ROUTES.HOME}>{t("notFound.backHome")}</Link>
+          </Button>
+        </div>
+      );
+    }
+
+    if (!isMe && status === "failed") {
+      return (
+        <div className="flex flex-col items-center gap-3 px-6 py-16 text-center">
+          <p className="text-muted-foreground text-sm">{t("profile.error")}</p>
+          <Button variant="outline" onClick={reload} className="rounded-xl">
+            {t("feed.retry")}
+          </Button>
+        </div>
+      );
+    }
+
+    return <ProfileBody user={user} isMe={isMe} />;
+  };
+
+  return (
+    <PageContainer
+      title={user?.username ?? name}
+      onBack={isMe ? undefined : handleBack}
+      actions={<ProfileActions />}
+    >
+      {renderBody()}
+    </PageContainer>
+  );
+}
 
 function Profile() {
   const { username } = useParams();
 
-  // URL hợp lệ phải có dạng /@username
   if (!username.startsWith("@")) return <NotFound />;
 
-  return <div className="p-6">Profile: {username.slice(1)}</div>;
+  return <ProfileContent key={username} name={username.slice(1)} />;
 }
 
 export default Profile;

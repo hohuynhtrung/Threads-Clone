@@ -13,19 +13,19 @@ export default function useNavItems({ onCreate }) {
       labelKey: "nav.home",
       end: true,
     },
-    { key: "search", to: ROUTES.SEARCH, icon: Search, labelKey: "nav.search" },
+    { key: "search", to: ROUTES.SEARCH, icon: Search, labelKey: "Search" },
     { key: "create", icon: Plus, labelKey: "nav.create", onClick: onCreate },
     {
       key: "activity",
       to: ROUTES.ACTIVITY,
       icon: Heart,
-      labelKey: "nav.activity",
+      labelKey: "Activity",
     },
     {
       key: "profile",
       to: isAuthenticated ? ROUTES.profile(user.username) : ROUTES.LOGIN,
       icon: User,
-      labelKey: "nav.profile",
+      labelKey: "Profile",
     },
   ];
 }

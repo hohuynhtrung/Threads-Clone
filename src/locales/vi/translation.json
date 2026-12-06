@@ -147,5 +147,25 @@
     "notFoundDesc": "Bài viết có thể đã bị xóa hoặc đường dẫn không đúng.",
     "showReplies": "Hiện phản hồi",
     "showMoreReplies": "Hiện thêm phản hồi"
+  },
+  "profile": {
+    "followers": "{{value}} người theo dõi",
+    "noFollowers": "Chưa có người theo dõi",
+    "following": "Đang theo dõi",
+    "editProfile": "Chỉnh sửa trang cá nhân",
+    "viewInsights": "Xem thông tin chi tiết",
+    "message": "Nhắn tin",
+    "notifications": "Thông báo",
+    "tabs": {
+      "threads": "Thread",
+      "replies": "Phản hồi",
+      "media": "File phương tiện",
+      "reposts": "Bài đăng lại"
+    },
+    "noPosts": "Chưa có thread nào.",
+    "postsError": "Không tải được bài viết.",
+    "error": "Không tải được trang cá nhân.",
+    "notFoundTitle": "Không tìm thấy người dùng",
+    "notFoundDesc": "Tài khoản này không tồn tại hoặc đường dẫn không đúng."
   }
 }

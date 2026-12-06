@@ -24,19 +24,19 @@ export default function useSidebarItems() {
       fillWhenActive: true,
       labelKey: "nav.forYou",
     },
-    { key: "search", to: ROUTES.SEARCH, icon: Search, labelKey: "nav.search" },
+    { key: "search", to: ROUTES.SEARCH, icon: Search, labelKey: "Search" },
     { key: "messages", icon: Send, labelKey: "nav.messages" },
     {
       key: "activity",
       to: ROUTES.ACTIVITY,
       icon: Heart,
-      labelKey: "nav.activity",
+      labelKey: "Activity",
     },
     {
       key: "profile",
       to: user ? ROUTES.profile(user.username) : ROUTES.LOGIN,
       icon: User,
-      labelKey: "nav.profile",
+      labelKey: "Profile",
     },
     { key: "insights", icon: ChartNoAxesColumn, labelKey: "nav.insights" },
   ];
