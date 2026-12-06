@@ -1,0 +1,48 @@
+import { Outlet, useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { toast } from "sonner";
+import { cn } from "@/lib/utils";
+import BottomNav from "./BottomNav";
+import MobileHeader from "./MobileHeader";
+import RightSidebar from "./RightSidebar";
+import Sidebar from "./Sidebar";
+import useNavItems from "./useNavItems";
+import { ROUTES } from "@/constants/routes";
+import { openCreatePost } from "@/store/slices/uiSlice";
+import CreatePostModal from "@/components/common/CreatePostModal";
+
+function DefaultLayout() {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
+
+  // Bước 5 sẽ thay bằng mở modal tạo bài viết
+  const handleCreate = () => {
+    if (isAuthenticated) dispatch(openCreatePost());
+    else navigate(ROUTES.LOGIN);
+  };
+  const items = useNavItems({ onCreate: handleCreate });
+
+  return (
+    <div
+      className={cn(
+        "bg-background min-h-dvh",
+        isAuthenticated && "lg:pl-75 xl:pr-95",
+      )}
+    >
+      <MobileHeader />
+      <Sidebar items={items} onCreate={handleCreate} />
+
+      {/* pb chừa chỗ cho bottom nav trên mobile */}
+      <main className="mx-auto w-full max-w-160 pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0">
+        <Outlet />
+      </main>
+
+      {isAuthenticated && <RightSidebar />}
+      <BottomNav items={items} />
+      {isAuthenticated && <CreatePostModal />}
+    </div>
+  );
+}
+
+export default DefaultLayout;

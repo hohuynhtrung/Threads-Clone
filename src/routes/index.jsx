@@ -1,0 +1,56 @@
+import { useRoutes } from "react-router-dom";
+import { ROUTES } from "@/constants/routes";
+import DefaultLayout from "@/layouts/DefaultLayout";
+import AuthLayout from "@/layouts/AuthLayout";
+import PrivateRoute from "@/routes/PrivateRoute";
+import GuestRoute from "@/routes/GuestRoute";
+import Home from "@/pages/Home";
+import Search from "@/pages/Search";
+import Activity from "@/pages/Activity";
+import Profile from "@/pages/Profile";
+import PostDetail from "@/pages/PostDetail";
+import Login from "@/pages/Login";
+import Register from "@/pages/Register";
+import NotFound from "@/pages/NotFound";
+import ForgotPassword from "@/pages/ForgotPassword";
+import ResetPassword from "@/pages/ResetPassword";
+
+const routes = [
+  {
+    element: <DefaultLayout />,
+    children: [
+      { path: ROUTES.HOME, element: <Home /> },
+      { path: ROUTES.SEARCH, element: <Search /> },
+      { path: "/:username", element: <Profile /> },
+      { path: "/:username/post/:postId", element: <PostDetail /> },
+      {
+        element: <PrivateRoute />,
+        children: [{ path: ROUTES.ACTIVITY, element: <Activity /> }],
+      },
+    ],
+  },
+  {
+    element: <GuestRoute />,
+    children: [
+      {
+        element: <AuthLayout />,
+        children: [
+          { path: ROUTES.LOGIN, element: <Login /> },
+          { path: ROUTES.REGISTER, element: <Register /> },
+          { path: ROUTES.FORGOT_PASSWORD, element: <ForgotPassword /> },
+        ],
+      },
+    ],
+  },
+  {
+    element: <AuthLayout />,
+    children: [{ path: ROUTES.RESET_PASSWORD, element: <ResetPassword /> }],
+  },
+  { path: "*", element: <NotFound /> },
+];
+
+function AppRoutes() {
+  return useRoutes(routes);
+}
+
+export default AppRoutes;

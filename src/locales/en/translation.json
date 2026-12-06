@@ -1,0 +1,151 @@
+{
+  "common": {
+    "error": "Something went wrong, please try again.",
+    "comingSoon": "Coming soon",
+    "back": "Back"
+  },
+  "more": {
+    "appearance": "Appearance",
+    "language": "Language",
+    "login": "Log in",
+    "logout": "Log out"
+  },
+  "auth": {
+    "loginTitle": "Log in to Threads",
+    "registerTitle": "Create your Threads account",
+    "username": "Username",
+    "email": "Email",
+    "password": "Password",
+    "passwordConfirmation": "Confirm password",
+    "loginButton": "Log in",
+    "registerButton": "Sign up",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "registerSuccess": "Account created! Please log in.",
+    "loginHeading": "Log in or join using your account",
+    "registerHeading": "Create your account",
+    "loginField": "Username or email",
+    "forgotPassword": "Forgot password?",
+    "or": "or",
+    "createAccount": "Create new account",
+    "scanApp": "Scan to get the app",
+    "send": "Send",
+    "backToLogin": "Back to log in",
+    "forgotTitle": "Forgot your password?",
+    "forgotDesc": "Enter your email and we'll send you a link to reset your password.",
+    "forgotSentTitle": "Check your email",
+    "forgotSentDesc": "We've sent a password reset link to {{email}}. The link expires in 60 minutes.",
+    "tryAnotherEmail": "Use a different email",
+    "resetTitle": "Reset password",
+    "resetDesc": "Enter a new password for your account.",
+    "newPassword": "New password",
+    "resetButton": "Reset password",
+    "resetSuccessTitle": "Password changed successfully",
+    "resetSuccessDesc": "Your password has been updated. Log in with your new password.",
+    "invalidLinkTitle": "Invalid link",
+    "invalidLinkDesc": "The password reset link is missing or has expired.",
+    "requestNewLink": "Request a new link"
+  },
+  "nav": {
+    "forYou": "For you",
+    "messages": "Messages",
+    "insights": "Insights"
+  },
+  "sidebar": {
+    "otherFeeds": "Other feeds",
+    "edit": "Edit",
+    "following": "Following",
+    "saved": "Saved",
+    "liked": "Liked",
+    "ghostPosts": "Ghost posts",
+    "archive": "Archive",
+    "newThread": "New thread"
+  },
+  "validation": {
+    "required": "This field is required",
+    "emailInvalid": "Invalid email address",
+    "usernameMin": "Username must be at least 3 characters",
+    "usernameMax": "Username must be at most 30 characters",
+    "usernameFormat": "Only letters, numbers, dots and underscores",
+    "passwordMin": "Password must be at least 8 characters",
+    "passwordMismatch": "Passwords do not match",
+    "postMax": "Posts can be at most {{count}} characters"
+  },
+  "footer": {
+    "terms": "Threads Terms",
+    "privacy": "Privacy Policy",
+    "cookies": "Cookies Policy",
+    "report": "Report a problem"
+  },
+  "feed": {
+    "composerPlaceholder": "What's new?",
+    "post": "Post",
+    "error": "Couldn't load your feed.",
+    "retry": "Try again",
+    "empty": "No posts yet.",
+    "end": "You're all caught up.",
+    "customize": "Customize feed"
+  },
+  "post": {
+    "like": "Like",
+    "comment": "Comment",
+    "repost": "Repost",
+    "share": "Share",
+    "save": "Save",
+    "more": "More",
+    "author": "Author"
+  },
+  "time": {
+    "now": "now",
+    "m": "{{count}}m",
+    "h": "{{count}}h",
+    "d": "{{count}}d",
+    "w": "{{count}}w"
+  },
+  "rightbar": {
+    "searchPlaceholder": "Search",
+    "filter": "Filter",
+    "trendingTitle": "Trending now",
+    "trendingDesc": "What people are saying, summarized by AI",
+    "posts": "{{value}} posts",
+    "showMore": "Show more",
+    "suggestionsTitle": "Follow suggestions",
+    "suggestionsError": "Couldn't load follow suggestions.",
+    "follow": "Follow",
+    "followers": "{{value}} followers"
+  },
+  "createPost": {
+    "title": "New thread",
+    "description": "Write and publish a new thread",
+    "cancel": "Cancel",
+    "community": "Community or topic",
+    "addToThread": "Add to thread",
+    "options": "Post options",
+    "friends": "Threads Friends",
+    "drafts": "Drafts",
+    "addMedia": "Attach photo or video",
+    "removeMedia": "Remove file",
+    "gif": "Add GIF",
+    "emoji": "Add emoji",
+    "poll": "Add poll",
+    "location": "Add location",
+    "music": "Add music",
+    "maxMedia": "You can attach up to {{count}} files.",
+    "discardConfirm": "Discard this thread?",
+    "success": "Your thread was posted."
+  },
+  "postDetail": {
+    "title": "Thread",
+    "sortTop": "Top",
+    "replyTo": "Reply to {{username}}...",
+    "loginToReply": "Log in to reply",
+    "replySuccess": "Your reply was posted.",
+    "noReplies": "No replies yet.",
+    "error": "Couldn't load this thread.",
+    "repliesError": "Couldn't load replies.",
+    "notFoundTitle": "Thread not found",
+    "notFoundDesc": "This thread may have been deleted or the link is incorrect.",
+    "showReplies": "Show replies",
+    "showMoreReplies": "Show more replies"
+  }
+}

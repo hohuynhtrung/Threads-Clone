@@ -1,0 +1,12 @@
+import { configureStore } from "@reduxjs/toolkit";
+import authReducer from "@/store/slices/authSlice";
+import feedReducer from "@/store/slices/feedSlice";
+import uiReducer from "@/store/slices/uiSlice";
+
+export const store = configureStore({
+  reducer: {
+    auth: authReducer,
+    feed: feedReducer,
+    ui: uiReducer,
+  },
+});

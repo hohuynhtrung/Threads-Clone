@@ -1,0 +1,151 @@
+{
+  "common": {
+    "error": "Đã có lỗi xảy ra, vui lòng thử lại.",
+    "comingSoon": "Tính năng sắp ra mắt",
+    "back": "Quay lại"
+  },
+  "more": {
+    "appearance": "Giao diện",
+    "language": "Ngôn ngữ",
+    "login": "Đăng nhập",
+    "logout": "Đăng xuất"
+  },
+  "auth": {
+    "loginTitle": "Đăng nhập vào Threads",
+    "registerTitle": "Tạo tài khoản Threads",
+    "username": "Tên người dùng",
+    "email": "Email",
+    "password": "Mật khẩu",
+    "passwordConfirmation": "Nhập lại mật khẩu",
+    "loginButton": "Đăng nhập",
+    "registerButton": "Đăng ký",
+    "noAccount": "Chưa có tài khoản?",
+    "haveAccount": "Đã có tài khoản?",
+    "registerSuccess": "Đăng ký thành công! Hãy đăng nhập.",
+    "loginHeading": "Đăng nhập hoặc tham gia bằng tài khoản của bạn",
+    "registerHeading": "Tạo tài khoản của bạn",
+    "loginField": "Tên người dùng hoặc email",
+    "forgotPassword": "Quên mật khẩu?",
+    "or": "hoặc",
+    "createAccount": "Tạo tài khoản mới",
+    "scanApp": "Quét để tải ứng dụng",
+    "send": "Gửi",
+    "backToLogin": "Quay lại đăng nhập",
+    "forgotTitle": "Bạn quên mật khẩu?",
+    "forgotDesc": "Nhập email của bạn, chúng tôi sẽ gửi liên kết để đặt lại mật khẩu.",
+    "forgotSentTitle": "Kiểm tra email của bạn",
+    "forgotSentDesc": "Chúng tôi đã gửi liên kết đặt lại mật khẩu đến {{email}}. Liên kết hết hạn sau 60 phút.",
+    "tryAnotherEmail": "Dùng email khác",
+    "resetTitle": "Đặt lại mật khẩu",
+    "resetDesc": "Nhập mật khẩu mới cho tài khoản của bạn.",
+    "newPassword": "Mật khẩu mới",
+    "resetButton": "Đổi mật khẩu",
+    "resetSuccessTitle": "Đổi mật khẩu thành công",
+    "resetSuccessDesc": "Mật khẩu của bạn đã được cập nhật. Hãy đăng nhập bằng mật khẩu mới.",
+    "invalidLinkTitle": "Liên kết không hợp lệ",
+    "invalidLinkDesc": "Liên kết đặt lại mật khẩu bị thiếu hoặc đã hết hạn.",
+    "requestNewLink": "Yêu cầu liên kết mới"
+  },
+  "nav": {
+    "forYou": "Dành cho bạn",
+    "messages": "Tin nhắn",
+    "insights": "Thông tin chi tiết"
+  },
+  "sidebar": {
+    "otherFeeds": "Bảng feed khác",
+    "edit": "Chỉnh sửa",
+    "following": "Đang theo dõi",
+    "saved": "Đã lưu",
+    "liked": "Đã thích",
+    "ghostPosts": "Bài viết ẩn",
+    "archive": "Kho lưu trữ",
+    "newThread": "Thread mới"
+  },
+  "validation": {
+    "required": "Trường này là bắt buộc",
+    "emailInvalid": "Email không hợp lệ",
+    "usernameMin": "Tên người dùng tối thiểu 3 ký tự",
+    "usernameMax": "Tên người dùng tối đa 30 ký tự",
+    "usernameFormat": "Chỉ gồm chữ, số, dấu chấm và gạch dưới",
+    "passwordMin": "Mật khẩu tối thiểu 8 ký tự",
+    "passwordMismatch": "Mật khẩu nhập lại không khớp",
+    "postMax": "Bài viết tối đa {{count}} ký tự"
+  },
+  "footer": {
+    "terms": "Điều khoản",
+    "privacy": "Chính sách quyền riêng tư",
+    "cookies": "Chính sách cookie",
+    "report": "Báo cáo sự cố"
+  },
+  "feed": {
+    "composerPlaceholder": "Có gì mới?",
+    "post": "Đăng",
+    "error": "Không tải được bảng tin.",
+    "retry": "Thử lại",
+    "empty": "Chưa có bài viết nào.",
+    "end": "Bạn đã xem hết bài viết.",
+    "customize": "Tùy chỉnh feed"
+  },
+  "post": {
+    "like": "Thích",
+    "comment": "Bình luận",
+    "repost": "Đăng lại",
+    "share": "Chia sẻ",
+    "save": "Lưu",
+    "more": "Thêm",
+    "author": "Tác giả"
+  },
+  "time": {
+    "now": "vừa xong",
+    "m": "{{count}} phút",
+    "h": "{{count}} giờ",
+    "d": "{{count}} ngày",
+    "w": "{{count}} tuần"
+  },
+  "rightbar": {
+    "searchPlaceholder": "Tìm kiếm",
+    "filter": "Bộ lọc",
+    "trendingTitle": "Đang thịnh hành",
+    "trendingDesc": "Những điều mọi người đang nói, tóm tắt bởi AI",
+    "posts": "{{value}} bài viết",
+    "showMore": "Xem thêm",
+    "suggestionsTitle": "Gợi ý theo dõi",
+    "suggestionsError": "Không tải được gợi ý theo dõi.",
+    "follow": "Theo dõi",
+    "followers": "{{value}} người theo dõi"
+  },
+  "createPost": {
+    "title": "Thread mới",
+    "description": "Soạn và đăng một thread mới",
+    "cancel": "Hủy",
+    "community": "Cộng đồng hoặc chủ đề",
+    "addToThread": "Thêm vào thread",
+    "options": "Tùy chọn bài viết",
+    "friends": "Bạn bè Threads",
+    "drafts": "Bản nháp",
+    "addMedia": "Thêm ảnh hoặc video",
+    "removeMedia": "Xóa tệp",
+    "gif": "Thêm GIF",
+    "emoji": "Thêm biểu tượng cảm xúc",
+    "poll": "Thêm bình chọn",
+    "location": "Thêm vị trí",
+    "music": "Thêm nhạc",
+    "maxMedia": "Chỉ được đính kèm tối đa {{count}} tệp.",
+    "discardConfirm": "Bỏ bài viết đang soạn?",
+    "success": "Đã đăng bài viết."
+  },
+  "postDetail": {
+    "title": "Thread",
+    "sortTop": "Hàng đầu",
+    "replyTo": "Trả lời {{username}}...",
+    "loginToReply": "Đăng nhập để trả lời",
+    "replySuccess": "Đã đăng phản hồi.",
+    "noReplies": "Chưa có phản hồi nào.",
+    "error": "Không tải được bài viết.",
+    "repliesError": "Không tải được phản hồi.",
+    "notFoundTitle": "Bài viết không tồn tại",
+    "notFoundDesc": "Bài viết có thể đã bị xóa hoặc đường dẫn không đúng.",
+    "showReplies": "Hiện phản hồi",
+    "showMoreReplies": "Hiện thêm phản hồi"
+  }
+}
