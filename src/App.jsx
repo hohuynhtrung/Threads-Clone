@@ -14,7 +14,6 @@ function App() {
     dispatch(initAuth());
   }, [dispatch]);
 
-  // Refresh token hết hạn -> interceptor phát sự kiện này
   useEffect(() => {
     const handleLogout = () => dispatch(clearAuth());
     window.addEventListener(AUTH_LOGOUT_EVENT, handleLogout);
