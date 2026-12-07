@@ -1,11 +1,10 @@
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import VerifiedBadge from "@/components/common/Post/VerifiedBadge";
 import UserAvatar from "@/components/common/UserAvatar";
 import { ROUTES } from "@/constants/routes";
-import { cn } from "@/lib/utils";
+import FollowButton from "@/components/common/FollowButton";
 
 function FollowListItem({ user, variant, onNavigate }) {
   const { t } = useTranslation();
@@ -36,20 +35,15 @@ function FollowListItem({ user, variant, onNavigate }) {
         </span>
       </Link>
 
-      {currentUserId !== user.id && (
-        <button
-          type="button"
-          onClick={() => toast.info(t("common.comingSoon"))}
-          className={cn(
-            "h-9 shrink-0 rounded-xl px-5 text-[15px] font-semibold transition-opacity hover:opacity-90",
-            isFollowing
-              ? "text-foreground border bg-transparent"
-              : "bg-foreground text-background",
-          )}
-        >
-          {isFollowing ? t("profile.following") : t("profile.followBack")}
-        </button>
-      )}
+      <FollowButton
+        user={user}
+        defaultFollowed={isFollowing}
+        followLabel={
+          isFollowing ? t("rightbar.follow") : t("profile.followBack")
+        }
+        followingLabel={t("profile.following")}
+        className="h-9 shrink-0 px-5 text-[15px]"
+      />
     </div>
   );
 }

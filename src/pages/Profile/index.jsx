@@ -27,7 +27,10 @@ function ProfileBody({ user, isMe }) {
     tab: "followers",
   });
   const posts = useProfilePosts(user.id);
-  const counts = useFollowCounts(user.id);
+  const followState = useSelector(
+    (state) => state.interactions.users[user.id]?.isFollowed,
+  );
+  const counts = useFollowCounts(user.id, followState);
 
   const followersCount = counts.followers ?? user.followers_count;
 
@@ -71,7 +74,6 @@ function ProfileContent({ name }) {
   const { user: otherUser, status, reload } = usePublicProfile(name, !isMe);
   const user = isMe ? currentUser : otherUser;
 
-  // Hồ sơ của mình: lấy dữ liệu mới nhất từ /auth/user
   useEffect(() => {
     if (isMe) dispatch(refreshCurrentUser());
   }, [isMe, dispatch]);

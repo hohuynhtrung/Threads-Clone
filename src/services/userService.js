@@ -11,6 +11,13 @@ const userService = {
   getFollowings: async (userId, params, signal) =>
     (await httpRequest.get(`/users/${userId}/followings`, { params, signal }))
       .data,
+
+  setFollow: async (id, active) =>
+    (
+      await (active
+        ? httpRequest.post(`/users/${id}/follow`)
+        : httpRequest.delete(`/users/${id}/follow`))
+    ).data,
 };
 
 export default userService;

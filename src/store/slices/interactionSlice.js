@@ -1,0 +1,129 @@
+import { createSlice } from "@reduxjs/toolkit";
+import { toast } from "sonner";
+import i18n from "@/config/i18n";
+import postService from "@/services/postService";
+import userService from "@/services/userService";
+import { clearAuth, login, logout, register } from "@/store/slices/authSlice";
+import getApiError from "@/utils/getApiError";
+
+const initialState = {
+  posts: {},
+  users: {},
+};
+
+const slice = createSlice({
+  name: "interactions",
+  initialState,
+  reducers: {
+    patchPost(state, { payload: { id, ...patch } }) {
+      state.posts[id] = { ...state.posts[id], ...patch };
+    },
+    patchUser(state, { payload: { id, isFollowed } }) {
+      state.users[id] = { isFollowed };
+    },
+  },
+  extraReducers: (builder) => {
+    builder
+      .addCase(login.fulfilled, () => initialState)
+      .addCase(register.fulfilled, () => initialState)
+      .addCase(logout.fulfilled, () => initialState)
+      .addCase(clearAuth, () => initialState);
+  },
+});
+
+export const { patchPost, patchUser } = slice.actions;
+export default slice.reducer;
+
+export function selectPostView(state, post) {
+  const o = state.interactions.posts[post.id];
+  return {
+    isLiked: o?.isLiked ?? !!post.is_liked_by_auth,
+    likesCount: o?.likesCount ?? post.likes_count ?? 0,
+    isReposted: o?.isReposted ?? !!post.is_reposted_by_auth,
+    repostsCount: o?.repostsCount ?? post.reposts_and_quotes_count ?? 0,
+  };
+}
+
+export function selectIsFollowed(state, user, fallback) {
+  return (
+    state.interactions.users[user.id]?.isFollowed ??
+    fallback ??
+    !!(user.is_followed_by_auth ?? user.is_following)
+  );
+}
+
+const inflight = new Set();
+
+async function run(key, apply, revert, request) {
+  if (inflight.has(key)) return;
+  inflight.add(key);
+  apply();
+  try {
+    await request();
+  } catch (error) {
+    revert();
+    toast.error(getApiError(error).message || i18n.t("common.error"));
+  } finally {
+    inflight.delete(key);
+  }
+}
+
+export const toggleLike = (post) => (dispatch, getState) => {
+  const prev = selectPostView(getState(), post);
+  const next = !prev.isLiked;
+  return run(
+    `like:${post.id}`,
+    () =>
+      dispatch(
+        patchPost({
+          id: post.id,
+          isLiked: next,
+          likesCount: Math.max(prev.likesCount + (next ? 1 : -1), 0),
+        }),
+      ),
+    () =>
+      dispatch(
+        patchPost({
+          id: post.id,
+          isLiked: prev.isLiked,
+          likesCount: prev.likesCount,
+        }),
+      ),
+    () => postService.setLike(post.id, next),
+  );
+};
+
+export const toggleRepost = (post) => (dispatch, getState) => {
+  const prev = selectPostView(getState(), post);
+  const next = !prev.isReposted;
+  return run(
+    `repost:${post.id}`,
+    () =>
+      dispatch(
+        patchPost({
+          id: post.id,
+          isReposted: next,
+          repostsCount: Math.max(prev.repostsCount + (next ? 1 : -1), 0),
+        }),
+      ),
+    () =>
+      dispatch(
+        patchPost({
+          id: post.id,
+          isReposted: prev.isReposted,
+          repostsCount: prev.repostsCount,
+        }),
+      ),
+    () => postService.setRepost(post.id, next),
+  );
+};
+
+export const toggleFollow = (user, fallback) => (dispatch, getState) => {
+  const prev = selectIsFollowed(getState(), user, fallback);
+  return run(
+    `follow:${user.id}`,
+    () => dispatch(patchUser({ id: user.id, isFollowed: !prev })),
+    () => dispatch(patchUser({ id: user.id, isFollowed: prev })),
+    () => userService.setFollow(user.id, !prev),
+  );
+};

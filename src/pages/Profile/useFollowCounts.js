@@ -1,15 +1,20 @@
 import { useEffect, useState } from "react";
 import userService from "@/services/userService";
 
-export default function useFollowCounts(userId) {
-  const [counts, setCounts] = useState({ followers: null, following: null });
+const EMPTY = { followers: null, following: null };
+
+export default function useFollowCounts(userId, refreshKey) {
+  const [counts, setCounts] = useState(EMPTY);
+
+  useEffect(() => {
+    setCounts(EMPTY);
+  }, [userId]);
 
   useEffect(() => {
     if (!userId) return;
     const controller = new AbortController();
-    setCounts({ followers: null, following: null });
-
     const params = { page: 1, per_page: 1 };
+
     const read = (promise, key) =>
       promise
         .then((res) =>
@@ -30,7 +35,7 @@ export default function useFollowCounts(userId) {
     );
 
     return () => controller.abort();
-  }, [userId]);
+  }, [userId, refreshKey]);
 
   return counts;
 }

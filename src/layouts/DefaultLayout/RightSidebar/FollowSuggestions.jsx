@@ -3,13 +3,12 @@ import { BadgeCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import UserAvatar from "@/components/common/UserAvatar";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ROUTES } from "@/constants/routes";
 import userService from "@/services/userService";
 import formatCount from "@/utils/formatCount";
+import FollowButton from "@/components/common/FollowButton";
 
 const LIMIT = 5;
 
@@ -94,14 +93,13 @@ function FollowSuggestions() {
                 </p>
               </div>
 
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => toast.info(t("common.comingSoon"))}
-                className="rounded-xl px-4 font-semibold"
-              >
-                {t("rightbar.follow")}
-              </Button>
+              <FollowButton
+                user={user}
+                followLabel={t("rightbar.follow")}
+                followingLabel={t("profile.following")}
+                outlineAlways
+                className="px-4"
+              />
             </div>
           ))}
       </div>

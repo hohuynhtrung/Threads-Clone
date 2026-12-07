@@ -5,6 +5,7 @@ import UserAvatar from "@/components/common/UserAvatar";
 import VerifiedBadge from "@/components/common/Post/VerifiedBadge";
 import { Button } from "@/components/ui/button";
 import formatCount from "@/utils/formatCount";
+import FollowButton from "@/components/common/FollowButton";
 
 const buttonClass = "h-9 flex-1 rounded-xl text-[15px] font-semibold";
 
@@ -84,15 +85,12 @@ function ProfileHeader({ user, isMe, followersCount, onOpenFollowers }) {
           </>
         ) : (
           <>
-            <Button
-              variant={user.is_followed_by_auth ? "outline" : "default"}
-              onClick={comingSoon}
+            <FollowButton
+              user={user}
+              followLabel={t("rightbar.follow")}
+              followingLabel={t("profile.following")}
               className={buttonClass}
-            >
-              {user.is_followed_by_auth
-                ? t("profile.following")
-                : t("rightbar.follow")}
-            </Button>
+            />
             <Button
               variant="outline"
               onClick={comingSoon}

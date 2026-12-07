@@ -34,6 +34,10 @@ const postService = {
         buildBody({ content, media, parent_id: postId }),
       )
     ).data,
+
+  setLike: async (id) => (await httpRequest.post(`/posts/${id}/like`)).data,
+
+  setRepost: async (id) => (await httpRequest.post(`/posts/${id}/repost`)).data,
 };
 
 export default postService;
