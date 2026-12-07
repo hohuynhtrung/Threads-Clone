@@ -38,6 +38,10 @@ const postService = {
   setLike: async (id) => (await httpRequest.post(`/posts/${id}/like`)).data,
 
   setRepost: async (id) => (await httpRequest.post(`/posts/${id}/repost`)).data,
+
+  getUserReposts: async (userId, params, signal) =>
+    (await httpRequest.get(`/users/${userId}/reposts`, { params, signal }))
+      .data,
 };
 
 export default postService;

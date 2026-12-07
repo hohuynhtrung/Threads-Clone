@@ -177,6 +177,7 @@
     "listError": "Không tải được danh sách.",
     "noFollowersList": "Chưa có người theo dõi.",
     "noFollowingList": "Chưa theo dõi ai.",
-    "noResults": "Không tìm thấy kết quả."
+    "noResults": "Không tìm thấy kết quả.",
+    "noReposts": "Chưa có bài đăng lại nào."
   }
 }

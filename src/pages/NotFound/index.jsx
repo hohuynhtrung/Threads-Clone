@@ -11,7 +11,7 @@ function NotFound() {
       <h1 className="text-5xl font-bold">404</h1>
       <p className="text-muted-foreground">{t("notFound.message")}</p>
       <Button asChild>
-        <Link to={ROUTES.HOME}>{t("notFound.backHome")}</Link>
+        <Link to={ROUTES.HOME}>{t("Back Home")}</Link>
       </Button>
     </div>
   );

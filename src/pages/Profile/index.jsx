@@ -9,7 +9,6 @@ import { ROUTES } from "@/constants/routes";
 import NotFound from "@/pages/NotFound";
 import Composer from "@/pages/Home/Composer";
 import { refreshCurrentUser } from "@/store/slices/authSlice";
-import { openCreatePost } from "@/store/slices/uiSlice";
 import ProfileActions from "./ProfileActions";
 import ProfileHeader from "./ProfileHeader";
 import ProfilePosts from "./ProfilePosts";
@@ -18,6 +17,7 @@ import usePublicProfile from "./usePublicProfile";
 import useProfilePosts from "./useProfilePosts";
 import FollowModal from "./FollowModal";
 import useFollowCounts from "./useFollowCounts";
+import ProfileReposts from "./ProfileReposts";
 
 function ProfileBody({ user, isMe }) {
   const { t } = useTranslation();
@@ -50,12 +50,16 @@ function ProfileBody({ user, isMe }) {
         counts={counts}
       />
       <ProfileTabs value={tab} onChange={setTab} />
-      {tab === "threads" ? (
+      {tab === "threads" && (
         <>
           {isMe && <Composer />}
           <ProfilePosts posts={posts} />
         </>
-      ) : (
+      )}
+
+      {tab === "reposts" && <ProfileReposts userId={user.id} />}
+
+      {tab !== "threads" && tab !== "reposts" && (
         <p className="text-muted-foreground px-6 py-16 text-center text-sm">
           {t("common.comingSoon")}
         </p>
@@ -103,7 +107,7 @@ function ProfileContent({ name }) {
             {t("profile.notFoundDesc")}
           </p>
           <Button asChild className="rounded-xl">
-            <Link to={ROUTES.HOME}>{t("notFound.backHome")}</Link>
+            <Link to={ROUTES.HOME}>{t("Back Home")}</Link>
           </Button>
         </div>
       );

@@ -54,7 +54,7 @@ function PostDetailContent({ postId }) {
             {t("postDetail.notFoundDesc")}
           </p>
           <Button asChild className="rounded-xl">
-            <Link to={ROUTES.HOME}>{t("notFound.backHome")}</Link>
+            <Link to={ROUTES.HOME}>{t("Back Home")}</Link>
           </Button>
         </div>
       );

@@ -177,6 +177,7 @@
     "listError": "Couldn't load the list.",
     "noFollowersList": "No followers yet.",
     "noFollowingList": "Not following anyone yet.",
-    "noResults": "No results found."
+    "noResults": "No results found.",
+    "noReposts": "No reposts yet."
   }
 }
