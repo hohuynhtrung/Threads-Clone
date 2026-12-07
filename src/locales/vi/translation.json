@@ -166,6 +166,17 @@
     "postsError": "Không tải được bài viết.",
     "error": "Không tải được trang cá nhân.",
     "notFoundTitle": "Không tìm thấy người dùng",
-    "notFoundDesc": "Tài khoản này không tồn tại hoặc đường dẫn không đúng."
+    "notFoundDesc": "Tài khoản này không tồn tại hoặc đường dẫn không đúng.",
+    "followBack": "Theo dõi lại",
+    "followModalTitle": "Người theo dõi và đang theo dõi",
+    "followModalDesc": "Danh sách người theo dõi và những người đang được theo dõi",
+    "tabsFollow": {
+      "followers": "Người theo dõi",
+      "following": "Đang theo dõi"
+    },
+    "listError": "Không tải được danh sách.",
+    "noFollowersList": "Chưa có người theo dõi.",
+    "noFollowingList": "Chưa theo dõi ai.",
+    "noResults": "Không tìm thấy kết quả."
   }
 }

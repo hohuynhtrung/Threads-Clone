@@ -8,10 +8,9 @@ import formatCount from "@/utils/formatCount";
 
 const buttonClass = "h-9 flex-1 rounded-xl text-[15px] font-semibold";
 
-function ProfileHeader({ user, isMe }) {
+function ProfileHeader({ user, isMe, followersCount, onOpenFollowers }) {
   const { t } = useTranslation();
   const comingSoon = () => toast.info(t("common.comingSoon"));
-  const hasFollowers = typeof user.followers_count === "number";
 
   return (
     <section className="px-6 pt-5">
@@ -32,12 +31,17 @@ function ProfileHeader({ user, isMe }) {
       </div>
 
       <div className="mt-4 flex items-center justify-between">
-        <p className="text-muted-foreground text-[15px]">
-          {hasFollowers &&
-            t("profile.followers", {
-              value: formatCount(user.followers_count),
-            })}
-        </p>
+        {typeof followersCount === "number" ? (
+          <button
+            type="button"
+            onClick={onOpenFollowers}
+            className="text-muted-foreground hover:text-foreground text-[15px] hover:underline"
+          >
+            {t("profile.followers", { value: formatCount(followersCount) })}
+          </button>
+        ) : (
+          <span />
+        )}
         {!isMe && (
           <div className="flex items-center gap-1">
             <button

@@ -166,6 +166,17 @@
     "postsError": "Couldn't load posts.",
     "error": "Couldn't load this profile.",
     "notFoundTitle": "User not found",
-    "notFoundDesc": "This account doesn't exist or the link is incorrect."
+    "notFoundDesc": "This account doesn't exist or the link is incorrect.",
+    "followBack": "Follow back",
+    "followModalTitle": "Followers and following",
+    "followModalDesc": "List of followers and people being followed",
+    "tabsFollow": {
+      "followers": "Followers",
+      "following": "Following"
+    },
+    "listError": "Couldn't load the list.",
+    "noFollowersList": "No followers yet.",
+    "noFollowingList": "Not following anyone yet.",
+    "noResults": "No results found."
   }
 }

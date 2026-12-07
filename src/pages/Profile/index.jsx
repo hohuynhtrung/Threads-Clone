@@ -16,18 +16,37 @@ import ProfilePosts from "./ProfilePosts";
 import ProfileTabs from "./ProfileTabs";
 import usePublicProfile from "./usePublicProfile";
 import useProfilePosts from "./useProfilePosts";
+import FollowModal from "./FollowModal";
+import useFollowCounts from "./useFollowCounts";
 
 function ProfileBody({ user, isMe }) {
   const { t } = useTranslation();
-  const dispatch = useDispatch();
   const [tab, setTab] = useState("threads");
+  const [followModal, setFollowModal] = useState({
+    open: false,
+    tab: "followers",
+  });
   const posts = useProfilePosts(user.id);
+  const counts = useFollowCounts(user.id);
+
+  const followersCount = counts.followers ?? user.followers_count;
 
   return (
     <>
-      <ProfileHeader user={user} isMe={isMe} />
+      <ProfileHeader
+        user={user}
+        isMe={isMe}
+        followersCount={followersCount}
+        onOpenFollowers={() => setFollowModal({ open: true, tab: "followers" })}
+      />
+      <FollowModal
+        open={followModal.open}
+        onOpenChange={(open) => setFollowModal((prev) => ({ ...prev, open }))}
+        userId={user.id}
+        initialTab={followModal.tab}
+        counts={counts}
+      />
       <ProfileTabs value={tab} onChange={setTab} />
-
       {tab === "threads" ? (
         <>
           {isMe && <Composer />}
