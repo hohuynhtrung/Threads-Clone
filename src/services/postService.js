@@ -42,6 +42,14 @@ const postService = {
   getUserReposts: async (userId, params, signal) =>
     (await httpRequest.get(`/users/${userId}/reposts`, { params, signal }))
       .data,
+
+  quotePost: async (id, { content, media = [] }) =>
+    (
+      await httpRequest.post(
+        `/posts/${id}/quote`,
+        buildBody({ content, media }),
+      )
+    ).data,
 };
 
 export default postService;

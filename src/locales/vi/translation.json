@@ -93,7 +93,9 @@
     "share": "Chia sẻ",
     "save": "Lưu",
     "more": "Thêm",
-    "author": "Tác giả"
+    "author": "Tác giả",
+    "quote": "Trích dẫn",
+    "removeRepost": "Gỡ bài đăng lại"
   },
   "time": {
     "now": "vừa xong",
@@ -132,7 +134,8 @@
     "music": "Thêm nhạc",
     "maxMedia": "Chỉ được đính kèm tối đa {{count}} tệp.",
     "discardConfirm": "Bỏ bài viết đang soạn?",
-    "success": "Đã đăng bài viết."
+    "success": "Đã đăng bài viết.",
+    "quotePlaceholder": "Chia sẻ suy nghĩ của bạn..."
   },
   "postDetail": {
     "title": "Thread",

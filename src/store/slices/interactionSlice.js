@@ -127,3 +127,8 @@ export const toggleFollow = (user, fallback) => (dispatch, getState) => {
     () => userService.setFollow(user.id, !prev),
   );
 };
+
+export const bumpRepostsCount = (post) => (dispatch, getState) => {
+  const prev = selectPostView(getState(), post);
+  dispatch(patchPost({ id: post.id, repostsCount: prev.repostsCount + 1 }));
+};

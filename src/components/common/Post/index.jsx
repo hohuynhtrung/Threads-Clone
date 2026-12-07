@@ -11,7 +11,6 @@ import PostMedia from "./PostMedia";
 import QuotedPost from "./QuotedPost";
 import VerifiedBadge from "./VerifiedBadge";
 
-// authorId: id chủ bài viết gốc, dùng để gắn nhãn "Tác giả" cho reply của họ
 function Post({
   post,
   authorId,
@@ -25,8 +24,12 @@ function Post({
   const detailPath = ROUTES.postDetail(user.username, post.id);
 
   const handleOpen = (e) => {
-    // Bỏ qua khi bấm vào link/nút/video hoặc đang bôi đen chữ
-    if (e.target.closest("a, button, video, input, textarea")) return;
+    if (
+      e.target.closest(
+        "a, button, video, input, textarea, [role='menu'], [role='menuitem']",
+      )
+    )
+      return;
     if (window.getSelection()?.toString()) return;
     navigate(detailPath);
   };

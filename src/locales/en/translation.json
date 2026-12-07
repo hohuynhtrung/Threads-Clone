@@ -93,7 +93,9 @@
     "share": "Share",
     "save": "Save",
     "more": "More",
-    "author": "Author"
+    "author": "Author",
+    "quote": "Quote",
+    "removeRepost": "Remove repost"
   },
   "time": {
     "now": "now",
@@ -132,7 +134,8 @@
     "music": "Add music",
     "maxMedia": "You can attach up to {{count}} files.",
     "discardConfirm": "Discard this thread?",
-    "success": "Your thread was posted."
+    "success": "Your thread was posted.",
+    "quotePlaceholder": "Share your thoughts..."
   },
   "postDetail": {
     "title": "Thread",

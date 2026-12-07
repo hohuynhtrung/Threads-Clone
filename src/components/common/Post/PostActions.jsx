@@ -1,19 +1,36 @@
-import { Bookmark, Heart, MessageCircle, Repeat2, Send } from "lucide-react";
+import { useState } from "react";
+import {
+  Bookmark,
+  Heart,
+  MessageCircle,
+  Quote,
+  Repeat2,
+  Send,
+} from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { ROUTES } from "@/constants/routes";
+import useRequireAuth from "@/hooks/useRequireAuth";
 import usePostInteractions from "@/hooks/usePostInteractions";
 import { cn } from "@/lib/utils";
+import { openQuotePost } from "@/store/slices/uiSlice";
 import formatCount from "@/utils/formatCount";
 
 function ActionButton({
   icon: Icon,
   count = 0,
   label,
-  onClick,
   active = false,
   activeClass,
+  ...props
 }) {
   return (
     <button
@@ -21,11 +38,11 @@ function ActionButton({
       aria-label={label}
       aria-pressed={active}
       title={label}
-      onClick={onClick}
       className={cn(
         "hover:bg-accent/60 flex h-8 items-center gap-1.5 rounded-full px-2 text-[13px] transition-colors",
         active ? activeClass : "text-muted-foreground",
       )}
+      {...props}
     >
       <Icon
         className="size-4.5"
@@ -40,9 +57,17 @@ function ActionButton({
 function PostActions({ post }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const requireAuth = useRequireAuth();
+  const [menuOpen, setMenuOpen] = useState(false);
   const { isLiked, likesCount, isReposted, repostsCount, like, repost } =
     usePostInteractions(post);
   const comingSoon = () => toast.info(t("common.comingSoon"));
+
+  const handleMenuChange = (open) => {
+    if (open) requireAuth(() => setMenuOpen(true));
+    else setMenuOpen(false);
+  };
 
   return (
     <div className="mt-1 -ml-2 flex items-center">
@@ -60,14 +85,32 @@ function PostActions({ post }) {
         label={t("post.comment")}
         onClick={() => navigate(ROUTES.postDetail(post.user.username, post.id))}
       />
-      <ActionButton
-        icon={Repeat2}
-        count={repostsCount}
-        label={t("post.repost")}
-        active={isReposted}
-        activeClass="text-emerald-500"
-        onClick={repost}
-      />
+
+      <DropdownMenu open={menuOpen} onOpenChange={handleMenuChange}>
+        <DropdownMenuTrigger asChild>
+          <ActionButton
+            icon={Repeat2}
+            count={repostsCount}
+            label={t("post.repost")}
+            active={isReposted}
+            activeClass="text-emerald-500"
+          />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="start" className="w-48">
+          <DropdownMenuItem onClick={repost} className="justify-between">
+            {isReposted ? t("post.removeRepost") : t("post.repost")}
+            <Repeat2 className="size-4" />
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            onClick={() => dispatch(openQuotePost(post))}
+            className="justify-between"
+          >
+            {t("post.quote")}
+            <Quote className="size-4" />
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
       <ActionButton icon={Send} label={t("post.share")} onClick={comingSoon} />
       <ActionButton
         icon={Bookmark}

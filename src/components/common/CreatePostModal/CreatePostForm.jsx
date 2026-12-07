@@ -16,7 +16,9 @@ import UserAvatar from "@/components/common/UserAvatar";
 import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { closeCreatePost } from "@/store/slices/uiSlice";
-import { createPost } from "@/store/slices/feedSlice";
+import QuotedPost from "@/components/common/Post/QuotedPost";
+import { createPost, quotePost } from "@/store/slices/feedSlice";
+import { bumpRepostsCount } from "@/store/slices/interactionSlice";
 import { POST_MAX_LENGTH, createPostSchema } from "@/validations/postSchema";
 import applyServerErrors from "@/utils/applyServerErrors";
 import MediaPreview from "./MediaPreview";
@@ -28,8 +30,9 @@ function CreatePostForm() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const user = useSelector((state) => state.auth.user);
+  const quoteTarget = useSelector((state) => state.ui.quoteTarget);
 
-  const [files, setFiles] = useState([]); // { id, file, url, isVideo }
+  const [files, setFiles] = useState([]);
   const filesRef = useRef([]);
   const fileInputRef = useRef(null);
   const textareaRef = useRef(null);
@@ -50,7 +53,7 @@ function CreatePostForm() {
   const length = content.length;
   const isOver = length > POST_MAX_LENGTH;
   const hasContent = content.trim().length > 0 || files.length > 0;
-  const canPost = hasContent && !isOver && !isSubmitting;
+  const canPost = (hasContent || !!quoteTarget) && !isOver && !isSubmitting;
 
   // Giải phóng URL tạm của ảnh khi đóng modal
   useEffect(() => {
@@ -100,13 +103,18 @@ function CreatePostForm() {
   };
 
   const onSubmit = async (values) => {
+    const payload = {
+      content: values.content.trim(),
+      media: files.map((item) => item.file),
+    };
+
     try {
-      await dispatch(
-        createPost({
-          content: values.content.trim(),
-          media: files.map((item) => item.file),
-        }),
-      ).unwrap();
+      if (quoteTarget) {
+        await dispatch(quotePost({ post: quoteTarget, ...payload })).unwrap();
+        dispatch(bumpRepostsCount(quoteTarget));
+      } else {
+        await dispatch(createPost(payload)).unwrap();
+      }
 
       toast.success(t("createPost.success"));
       dispatch(closeCreatePost());
@@ -190,7 +198,11 @@ function CreatePostForm() {
               }}
               rows={1}
               autoFocus
-              placeholder={t("feed.composerPlaceholder")}
+              placeholder={
+                quoteTarget
+                  ? t("createPost.quotePlaceholder")
+                  : t("feed.composerPlaceholder")
+              }
               aria-label={t("createPost.title")}
               className="placeholder:text-muted-foreground mt-0.5 block max-h-72 w-full resize-none bg-transparent text-[15px] leading-[1.4] outline-none"
             />
@@ -218,6 +230,7 @@ function CreatePostForm() {
               hidden
               onChange={handlePickFiles}
             />
+            {quoteTarget && <QuotedPost post={quoteTarget} />}
           </div>
         </div>
 

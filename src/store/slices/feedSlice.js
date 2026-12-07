@@ -25,7 +25,23 @@ export const createPost = createAsyncThunk(
   async (payload, { rejectWithValue }) => {
     try {
       const res = await postService.createPost(payload);
-      return res.data; // bài viết mới, đã kèm user
+      return res.data;
+    } catch (error) {
+      return rejectWithValue(getApiError(error));
+    }
+  },
+);
+
+export const quotePost = createAsyncThunk(
+  "feed/quotePost",
+  async ({ post, content, media }, { rejectWithValue }) => {
+    try {
+      const res = await postService.quotePost(post.id, { content, media });
+      return {
+        ...res.data,
+        is_quote: true,
+        original_post: res.data.original_post ?? post,
+      };
     } catch (error) {
       return rejectWithValue(getApiError(error));
     }
@@ -38,6 +54,12 @@ const initialState = {
   hasMore: true,
   status: "idle",
   error: null,
+};
+
+const insertOnTop = (state, action) => {
+  if (!state.items.some((post) => post.id === action.payload.id)) {
+    state.items.unshift(action.payload);
+  }
 };
 
 const feedSlice = createSlice({
@@ -68,15 +90,12 @@ const feedSlice = createSlice({
         state.status = "failed";
         state.error = action.payload ?? { message: action.error.message };
       })
-      .addCase(createPost.fulfilled, (state, action) => {
-        if (!state.items.some((post) => post.id === action.payload.id)) {
-          state.items.unshift(action.payload);
-        }
-      })
       .addCase(login.fulfilled, () => initialState)
       .addCase(register.fulfilled, () => initialState)
       .addCase(logout.fulfilled, () => initialState)
-      .addCase(clearAuth, () => initialState);
+      .addCase(clearAuth, () => initialState)
+      .addCase(createPost.fulfilled, insertOnTop)
+      .addCase(quotePost.fulfilled, insertOnTop);
   },
 });
 
