@@ -3,6 +3,7 @@ import {
   selectPostView,
   toggleLike,
   toggleRepost,
+  toggleSave,
 } from "@/store/slices/interactionSlice";
 import useRequireAuth from "@/hooks/useRequireAuth";
 
@@ -18,5 +19,6 @@ export default function usePostInteractions(post) {
     ...view,
     like: () => requireAuth(() => dispatch(toggleLike(post))),
     repost: () => requireAuth(() => dispatch(toggleRepost(post))),
+    save: () => requireAuth(() => dispatch(toggleSave(post))),
   };
 }

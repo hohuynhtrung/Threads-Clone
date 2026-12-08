@@ -50,6 +50,8 @@ const postService = {
         buildBody({ content, media }),
       )
     ).data,
+
+  toggleSave: async (id) => (await httpRequest.post(`/posts/${id}/save`)).data,
 };
 
 export default postService;

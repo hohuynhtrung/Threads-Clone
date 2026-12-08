@@ -97,7 +97,10 @@
     "more": "Thêm",
     "author": "Tác giả",
     "quote": "Trích dẫn",
-    "removeRepost": "Gỡ bài đăng lại"
+    "removeRepost": "Gỡ bài đăng lại",
+    "saved": "Đã lưu bài viết.",
+    "unsaved": "Đã bỏ lưu bài viết.",
+    "unsave": "Bỏ lưu"
   },
   "time": {
     "now": "vừa xong",

@@ -97,7 +97,10 @@
     "more": "More",
     "author": "Author",
     "quote": "Quote",
-    "removeRepost": "Remove repost"
+    "removeRepost": "Remove repost",
+    "saved": "Post saved.",
+    "unsaved": "Post removed from saved.",
+    "unsave": "Unsave"
   },
   "time": {
     "now": "now",

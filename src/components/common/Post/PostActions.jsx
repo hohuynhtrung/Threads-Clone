@@ -47,7 +47,11 @@ function ActionButton({
       <Icon
         className="size-4.5"
         strokeWidth={active ? 2.25 : 1.75}
-        fill={active && activeClass?.includes("red") ? "currentColor" : "none"}
+        fill={
+          active && /red|foreground/.test(activeClass ?? "")
+            ? "currentColor"
+            : "none"
+        }
       />
       {count > 0 && <span>{formatCount(count)}</span>}
     </button>
@@ -60,8 +64,16 @@ function PostActions({ post }) {
   const dispatch = useDispatch();
   const requireAuth = useRequireAuth();
   const [menuOpen, setMenuOpen] = useState(false);
-  const { isLiked, likesCount, isReposted, repostsCount, like, repost } =
-    usePostInteractions(post);
+  const {
+    isLiked,
+    likesCount,
+    isReposted,
+    repostsCount,
+    isSaved,
+    like,
+    repost,
+    save,
+  } = usePostInteractions(post);
   const comingSoon = () => toast.info(t("common.comingSoon"));
 
   const handleMenuChange = (open) => {
@@ -114,8 +126,10 @@ function PostActions({ post }) {
       <ActionButton icon={Send} label={t("post.share")} onClick={comingSoon} />
       <ActionButton
         icon={Bookmark}
-        label={t("post.save")}
-        onClick={comingSoon}
+        label={isSaved ? t("post.unsave") : t("post.save")}
+        active={isSaved}
+        activeClass="text-foreground"
+        onClick={save}
       />
     </div>
   );

@@ -41,6 +41,7 @@ export function selectPostView(state, post) {
     likesCount: o?.likesCount ?? post.likes_count ?? 0,
     isReposted: o?.isReposted ?? !!post.is_reposted_by_auth,
     repostsCount: o?.repostsCount ?? post.reposts_and_quotes_count ?? 0,
+    isSaved: o?.isSaved ?? !!post.is_saved_by_auth,
   };
 }
 
@@ -131,4 +132,30 @@ export const toggleFollow = (user, fallback) => (dispatch, getState) => {
 export const bumpRepostsCount = (post) => (dispatch, getState) => {
   const prev = selectPostView(getState(), post);
   dispatch(patchPost({ id: post.id, repostsCount: prev.repostsCount + 1 }));
+};
+
+export const toggleSave = (post) => async (dispatch, getState) => {
+  const key = `save:${post.id}`;
+  if (inflight.has(key)) return;
+
+  const prev = selectPostView(getState(), post).isSaved;
+  const next = !prev;
+
+  inflight.add(key);
+  dispatch(patchPost({ id: post.id, isSaved: next }));
+
+  try {
+    const res = await postService.toggleSave(post.id);
+    // Server là nguồn đúng: dùng trạng thái nó trả về
+    const serverValue = res?.data?.is_saved;
+    const finalValue = typeof serverValue === "boolean" ? serverValue : next;
+    if (finalValue !== next)
+      dispatch(patchPost({ id: post.id, isSaved: finalValue }));
+    toast.success(i18n.t(finalValue ? "post.saved" : "post.unsaved"));
+  } catch (error) {
+    dispatch(patchPost({ id: post.id, isSaved: prev }));
+    toast.error(getApiError(error).message || i18n.t("common.error"));
+  } finally {
+    inflight.delete(key);
+  }
 };
