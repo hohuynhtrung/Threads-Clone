@@ -69,7 +69,9 @@
     "usernameFormat": "Only letters, numbers, dots and underscores",
     "passwordMin": "Password must be at least 8 characters",
     "passwordMismatch": "Passwords do not match",
-    "postMax": "Posts can be at most {{count}} characters"
+    "postMax": "Posts can be at most {{count}} characters",
+    "nameMax": "Name must be at most {{count}} characters",
+    "bioMax": "Bio must be at most {{count}} characters"
   },
   "footer": {
     "terms": "Threads Terms",
@@ -182,5 +184,31 @@
     "noFollowingList": "Not following anyone yet.",
     "noResults": "No results found.",
     "noReposts": "No reposts yet."
+  },
+  "editProfile": {
+    "description": "Edit your profile information",
+    "name": "Name",
+    "username": "Username",
+    "bio": "Bio",
+    "bioPlaceholder": "+ Write bio",
+    "interests": "Interests",
+    "addInterests": "Add interests",
+    "links": "Links",
+    "featured": "Featured",
+    "featuredHint": "+ Link your podcast or newsletter",
+    "instagramBadge": "Show Instagram badge",
+    "recentViews": "Show recent views",
+    "recentViewsDesc": "This will be public on your profile when you get 1K+ recent views.",
+    "privacy": "Profile privacy",
+    "privacyDesc": "If you switch to private, only followers can see your threads.",
+    "public": "Public",
+    "private": "Private",
+    "done": "Done",
+    "success": "Profile updated.",
+    "changePhoto": "Change profile photo",
+    "uploadPicture": "Upload picture",
+    "removePicture": "Remove current picture",
+    "notImage": "Please choose an image file.",
+    "tooLarge": "Image must be 5MB or smaller."
   }
 }

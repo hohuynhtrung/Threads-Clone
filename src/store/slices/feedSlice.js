@@ -1,7 +1,13 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import postService from "@/services/postService";
 import getApiError from "@/utils/getApiError";
-import { clearAuth, login, logout, register } from "@/store/slices/authSlice";
+import {
+  clearAuth,
+  login,
+  logout,
+  register,
+  updateProfile,
+} from "@/store/slices/authSlice";
 
 const PER_PAGE = 10;
 
@@ -95,7 +101,14 @@ const feedSlice = createSlice({
       .addCase(logout.fulfilled, () => initialState)
       .addCase(clearAuth, () => initialState)
       .addCase(createPost.fulfilled, insertOnTop)
-      .addCase(quotePost.fulfilled, insertOnTop);
+      .addCase(quotePost.fulfilled, insertOnTop)
+      .addCase(updateProfile.fulfilled, (state, action) => {
+        const { email, email_verified_at, ...publicUser } = action.payload;
+        state.items.forEach((post) => {
+          if (post.user?.id === publicUser.id)
+            post.user = { ...post.user, ...publicUser };
+        });
+      });
   },
 });
 

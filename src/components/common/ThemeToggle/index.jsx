@@ -10,9 +10,9 @@ import {
 import useTheme from "@/hooks/useTheme";
 
 const OPTIONS = [
-  { value: "light", icon: Sun, labelKey: "theme.light" },
-  { value: "dark", icon: Moon, labelKey: "theme.dark" },
-  { value: "system", icon: Monitor, labelKey: "theme.system" },
+  { value: "light", icon: Sun, labelKey: "Light" },
+  { value: "dark", icon: Moon, labelKey: "Dark" },
+  { value: "system", icon: Monitor, labelKey: "System" },
 ];
 
 function ThemeToggle() {

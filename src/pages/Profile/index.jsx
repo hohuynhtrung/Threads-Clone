@@ -18,6 +18,7 @@ import useProfilePosts from "./useProfilePosts";
 import FollowModal from "./FollowModal";
 import useFollowCounts from "./useFollowCounts";
 import ProfileReposts from "./ProfileReposts";
+import EditProfileModal from "./EditProfileModal";
 
 function ProfileBody({ user, isMe }) {
   const { t } = useTranslation();
@@ -34,6 +35,8 @@ function ProfileBody({ user, isMe }) {
 
   const followersCount = counts.followers ?? user.followers_count;
 
+  const [editOpen, setEditOpen] = useState(false);
+
   return (
     <>
       <ProfileHeader
@@ -41,7 +44,16 @@ function ProfileBody({ user, isMe }) {
         isMe={isMe}
         followersCount={followersCount}
         onOpenFollowers={() => setFollowModal({ open: true, tab: "followers" })}
+        onEdit={() => setEditOpen(true)}
       />
+      {isMe && (
+        <EditProfileModal
+          open={editOpen}
+          onOpenChange={setEditOpen}
+          user={user}
+        />
+      )}
+
       <FollowModal
         open={followModal.open}
         onOpenChange={(open) => setFollowModal((prev) => ({ ...prev, open }))}

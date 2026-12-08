@@ -73,6 +73,18 @@ export const logout = createAsyncThunk("auth/logout", async () => {
   }
 });
 
+export const updateProfile = createAsyncThunk(
+  "auth/updateProfile",
+  async (payload, { rejectWithValue }) => {
+    try {
+      const res = await authService.updateProfile(payload);
+      return res.data?.user ?? res.data;
+    } catch (error) {
+      return rejectWithValue(getApiError(error));
+    }
+  },
+);
+
 const initialState = {
   user: null,
   isAuthenticated: false,
@@ -117,6 +129,9 @@ const authSlice = createSlice({
       .addCase(logout.fulfilled, (state) => {
         state.user = null;
         state.isAuthenticated = false;
+      })
+      .addCase(updateProfile.fulfilled, (state, action) => {
+        state.user = { ...state.user, ...action.payload };
       });
   },
 });

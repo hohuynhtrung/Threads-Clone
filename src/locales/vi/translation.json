@@ -69,7 +69,9 @@
     "usernameFormat": "Chỉ gồm chữ, số, dấu chấm và gạch dưới",
     "passwordMin": "Mật khẩu tối thiểu 8 ký tự",
     "passwordMismatch": "Mật khẩu nhập lại không khớp",
-    "postMax": "Bài viết tối đa {{count}} ký tự"
+    "postMax": "Bài viết tối đa {{count}} ký tự",
+    "nameMax": "Tên tối đa {{count}} ký tự",
+    "bioMax": "Tiểu sử tối đa {{count}} ký tự"
   },
   "footer": {
     "terms": "Điều khoản",
@@ -182,5 +184,31 @@
     "noFollowingList": "Chưa theo dõi ai.",
     "noResults": "Không tìm thấy kết quả.",
     "noReposts": "Chưa có bài đăng lại nào."
+  },
+  "editProfile": {
+    "description": "Chỉnh sửa thông tin trang cá nhân",
+    "name": "Tên",
+    "username": "Tên người dùng",
+    "bio": "Tiểu sử",
+    "bioPlaceholder": "+ Viết tiểu sử",
+    "interests": "Sở thích",
+    "addInterests": "Thêm sở thích",
+    "links": "Liên kết",
+    "featured": "Nổi bật",
+    "featuredHint": "+ Liên kết podcast hoặc bản tin của bạn",
+    "instagramBadge": "Hiển thị huy hiệu Instagram",
+    "recentViews": "Hiển thị lượt xem gần đây",
+    "recentViewsDesc": "Thông tin này sẽ công khai trên trang cá nhân khi bạn đạt 1K+ lượt xem gần đây.",
+    "privacy": "Quyền riêng tư của trang cá nhân",
+    "privacyDesc": "Nếu chuyển sang riêng tư, chỉ người theo dõi mới xem được thread của bạn.",
+    "public": "Công khai",
+    "private": "Riêng tư",
+    "done": "Xong",
+    "success": "Đã cập nhật trang cá nhân.",
+    "changePhoto": "Đổi ảnh đại diện",
+    "uploadPicture": "Tải ảnh lên",
+    "removePicture": "Xóa ảnh hiện tại",
+    "notImage": "Vui lòng chọn một tệp ảnh.",
+    "tooLarge": "Ảnh tối đa 5MB."
   }
 }

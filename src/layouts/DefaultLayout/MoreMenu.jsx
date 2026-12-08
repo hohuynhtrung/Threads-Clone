@@ -53,13 +53,13 @@ function MoreMenu({ side = "right", icon: TriggerIcon = Menu, className }) {
           <DropdownMenuSubContent>
             <DropdownMenuRadioGroup value={theme} onValueChange={setTheme}>
               <DropdownMenuRadioItem value="light">
-                {t("theme.light")}
+                {t("Light")}
               </DropdownMenuRadioItem>
               <DropdownMenuRadioItem value="dark">
-                {t("theme.dark")}
+                {t("Dark")}
               </DropdownMenuRadioItem>
               <DropdownMenuRadioItem value="system">
-                {t("theme.system")}
+                {t("System")}
               </DropdownMenuRadioItem>
             </DropdownMenuRadioGroup>
           </DropdownMenuSubContent>

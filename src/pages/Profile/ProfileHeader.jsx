@@ -9,7 +9,13 @@ import FollowButton from "@/components/common/FollowButton";
 
 const buttonClass = "h-9 flex-1 rounded-xl text-[15px] font-semibold";
 
-function ProfileHeader({ user, isMe, followersCount, onOpenFollowers }) {
+function ProfileHeader({
+  user,
+  isMe,
+  followersCount,
+  onOpenFollowers,
+  onEdit,
+}) {
   const { t } = useTranslation();
   const comingSoon = () => toast.info(t("common.comingSoon"));
 
@@ -68,11 +74,7 @@ function ProfileHeader({ user, isMe, followersCount, onOpenFollowers }) {
       <div className="mt-4 flex gap-2">
         {isMe ? (
           <>
-            <Button
-              variant="outline"
-              onClick={comingSoon}
-              className={buttonClass}
-            >
+            <Button variant="outline" onClick={onEdit} className={buttonClass}>
               {t("profile.editProfile")}
             </Button>
             <Button
