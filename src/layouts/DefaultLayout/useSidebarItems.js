@@ -43,8 +43,20 @@ export default function useSidebarItems() {
 
   const feedItems = [
     { key: "following", labelKey: "sidebar.following" },
-    { key: "saved", icon: Bookmark, labelKey: "sidebar.saved" },
-    { key: "liked", icon: Heart, labelKey: "sidebar.liked" },
+    {
+      key: "saved",
+      to: ROUTES.SAVED,
+      icon: Bookmark,
+      fillWhenActive: true,
+      labelKey: "sidebar.saved",
+    },
+    {
+      key: "liked",
+      to: ROUTES.LIKED,
+      icon: Heart,
+      fillWhenActive: true,
+      labelKey: "sidebar.liked",
+    },
     { key: "ghost", iconRight: Ghost, labelKey: "sidebar.ghostPosts" },
     { key: "archive", icon: Archive, labelKey: "sidebar.archive" },
   ];

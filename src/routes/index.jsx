@@ -14,6 +14,8 @@ import Register from "@/pages/Register";
 import NotFound from "@/pages/NotFound";
 import ForgotPassword from "@/pages/ForgotPassword";
 import ResetPassword from "@/pages/ResetPassword";
+import Liked from "@/pages/Liked";
+import Saved from "@/pages/Saved";
 
 const routes = [
   {
@@ -25,7 +27,11 @@ const routes = [
       { path: "/:username/post/:postId", element: <PostDetail /> },
       {
         element: <PrivateRoute />,
-        children: [{ path: ROUTES.ACTIVITY, element: <Activity /> }],
+        children: [
+          { path: ROUTES.ACTIVITY, element: <Activity /> },
+          { path: ROUTES.LIKED, element: <Liked /> },
+          { path: ROUTES.SAVED, element: <Saved /> },
+        ],
       },
     ],
   },

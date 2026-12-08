@@ -210,5 +210,12 @@
     "removePicture": "Xóa ảnh hiện tại",
     "notImage": "Vui lòng chọn một tệp ảnh.",
     "tooLarge": "Ảnh tối đa 5MB."
+  },
+  "collection": {
+    "error": "Không tải được danh sách bài viết.",
+    "likedEmptyTitle": "Chưa có bài viết nào được thích",
+    "likedEmptyDesc": "Những bài bạn thích sẽ xuất hiện ở đây.",
+    "savedEmptyTitle": "Chưa có bài viết nào được lưu",
+    "savedEmptyDesc": "Lưu bài viết để xem lại sau, chúng sẽ xuất hiện ở đây."
   }
 }

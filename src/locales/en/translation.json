@@ -210,5 +210,13 @@
     "removePicture": "Remove current picture",
     "notImage": "Please choose an image file.",
     "tooLarge": "Image must be 5MB or smaller."
+  },
+
+  "collection": {
+    "error": "Couldn't load posts.",
+    "likedEmptyTitle": "No liked posts yet",
+    "likedEmptyDesc": "Posts you like will show up here.",
+    "savedEmptyTitle": "No saved posts yet",
+    "savedEmptyDesc": "Save posts to revisit later and they'll show up here."
   }
 }
