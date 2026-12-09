@@ -1,10 +1,13 @@
-import { useEffect, useRef } from "react";
+import { useContext, useEffect, useRef } from "react";
+import { ColumnContext } from "@/providers/ColumnProvider/ColumnContext";
 
 export default function useInfiniteScroll({
   onLoadMore,
   disabled = false,
   rootRef,
 }) {
+  const column = useContext(ColumnContext);
+  const root = rootRef ?? column?.scrollRef;
   const sentinelRef = useRef(null);
   const callbackRef = useRef(onLoadMore);
 
@@ -21,14 +24,14 @@ export default function useInfiniteScroll({
         if (entry.isIntersecting) callbackRef.current();
       },
       {
-        root: rootRef?.current ?? null,
+        root: root?.current ?? null,
         rootMargin: "400px",
       },
     );
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, [disabled, rootRef]);
+  }, [disabled, root]);
 
   return sentinelRef;
 }

@@ -8,6 +8,7 @@ import PostSkeleton from "@/components/common/Post/PostSkeleton";
 import { Button } from "@/components/ui/button";
 import useInfiniteScroll from "@/hooks/useInfiniteScroll";
 import useScannedPosts from "@/hooks/useScannedPosts";
+import ColumnMenu from "@/components/common/ColumnMenu";
 
 function PostCollection({ title, isMatch, emptyTitle, emptyDesc }) {
   const { t } = useTranslation();
@@ -28,19 +29,7 @@ function PostCollection({ title, isMatch, emptyTitle, emptyDesc }) {
   );
 
   return (
-    <PageContainer
-      title={title}
-      actions={
-        <button
-          type="button"
-          aria-label={t("nav.more")}
-          onClick={() => toast.info(t("common.comingSoon"))}
-          className="hover:bg-accent/60 flex size-10 items-center justify-center rounded-full"
-        >
-          <CircleEllipsis className="size-6" strokeWidth={1.75} />
-        </button>
-      }
-    >
+    <PageContainer title={title}>
       {sorted.map((post) => (
         <Post key={post.id} post={post} />
       ))}

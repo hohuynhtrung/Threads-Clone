@@ -220,5 +220,11 @@
     "likedEmptyDesc": "Những bài bạn thích sẽ xuất hiện ở đây.",
     "savedEmptyTitle": "Chưa có bài viết nào được lưu",
     "savedEmptyDesc": "Lưu bài viết để xem lại sau, chúng sẽ xuất hiện ở đây."
+  },
+  "columns": {
+    "addTitle": "Thêm cột",
+    "add": "Thêm làm cột",
+    "remove": "Xóa cột",
+    "none": "Bạn đã thêm tất cả các cột."
   }
 }

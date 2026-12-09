@@ -1,10 +1,10 @@
 import { ArrowLeft } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
+import { useColumnContext } from "@/providers/ColumnProvider/ColumnContext";
 
-const RADIUS = "1.5rem"; // trùng với rounded-3xl
+const RADIUS = "1.5rem";
 
-// Hai góc ngoài tô màu nền, phần trong trong suốt -> nội dung cuộn bị cắt tròn
 const cornerMask = {
   backgroundImage: [
     `radial-gradient(circle at 100% 100%, transparent calc(${RADIUS} - 0.5px), var(--background) ${RADIUS})`,
@@ -15,9 +15,45 @@ const cornerMask = {
   backgroundRepeat: "no-repeat",
 };
 
-// onBack: có truyền thì hiện nút mũi tên quay lại bên trái tiêu đề
 function PageContainer({ title, actions, onBack, className, children }) {
   const { t } = useTranslation();
+  const column = useColumnContext();
+
+  const backButton = onBack && (
+    <button
+      type="button"
+      onClick={onBack}
+      aria-label={t("common.back")}
+      className="hover:bg-accent/60 flex size-10 items-center justify-center rounded-full"
+    >
+      <ArrowLeft className="size-6" />
+    </button>
+  );
+
+  if (column) {
+    return (
+      <div className="flex h-full flex-col">
+        <header className="flex h-14 shrink-0 items-center justify-between px-6">
+          <div className="flex items-center gap-3">
+            {backButton}
+            <h1 className="text-[17px] font-semibold">{title}</h1>
+          </div>
+          {actions && <div className="flex items-center gap-1">{actions}</div>}
+        </header>
+
+        <div
+          ref={column.scrollRef}
+          data-column-scroll
+          className={cn(
+            "bg-card min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-t-3xl border border-b-0",
+            className,
+          )}
+        >
+          {children}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div>
@@ -28,16 +64,7 @@ function PageContainer({ title, actions, onBack, className, children }) {
         )}
       >
         <div className="flex items-center gap-3">
-          {onBack && (
-            <button
-              type="button"
-              onClick={onBack}
-              aria-label={t("common.back")}
-              className="hover:bg-accent/60 flex size-10 items-center justify-center rounded-full"
-            >
-              <ArrowLeft className="size-6" />
-            </button>
-          )}
+          {backButton}
           <h1 className="text-[17px] font-semibold">{title}</h1>
         </div>
         {actions && (

@@ -46,6 +46,11 @@ const authService = {
     if (removeAvatar) formData.append("remove_avatar", "1");
     return (await httpRequest.post("/auth/profile", formData)).data;
   },
+
+  getColumns: async () => (await httpRequest.get("/auth/columns")).data,
+
+  saveColumns: async (columns) =>
+    (await httpRequest.post("/auth/columns", { _method: "PUT", columns })).data,
 };
 
 export default authService;

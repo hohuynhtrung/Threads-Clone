@@ -4,7 +4,7 @@ import DefaultLayout from "@/layouts/DefaultLayout";
 import AuthLayout from "@/layouts/AuthLayout";
 import PrivateRoute from "@/routes/PrivateRoute";
 import GuestRoute from "@/routes/GuestRoute";
-import Home from "@/pages/Home";
+import HomeRoute from "@/routes/HomeRoute";
 import Search from "@/pages/Search";
 import Activity from "@/pages/Activity";
 import Profile from "@/pages/Profile";
@@ -21,7 +21,7 @@ const routes = [
   {
     element: <DefaultLayout />,
     children: [
-      { path: ROUTES.HOME, element: <Home /> },
+      { path: ROUTES.HOME, element: <HomeRoute /> },
       { path: ROUTES.SEARCH, element: <Search /> },
       { path: "/:username", element: <Profile /> },
       { path: "/:username/post/:postId", element: <PostDetail /> },

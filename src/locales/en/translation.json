@@ -221,5 +221,11 @@
     "likedEmptyDesc": "Posts you like will show up here.",
     "savedEmptyTitle": "No saved posts yet",
     "savedEmptyDesc": "Save posts to revisit later and they'll show up here."
+  },
+  "columns": {
+    "addTitle": "Add a column",
+    "add": "Add as column",
+    "remove": "Remove column",
+    "none": "All columns have been added."
   }
 }

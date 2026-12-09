@@ -80,7 +80,7 @@ function ProfileBody({ user, isMe }) {
   );
 }
 
-function ProfileContent({ name }) {
+export function ProfileContent({ name }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const navigate = useNavigate();

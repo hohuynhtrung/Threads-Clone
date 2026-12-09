@@ -10,13 +10,14 @@ import useNavItems from "./useNavItems";
 import { ROUTES } from "@/constants/routes";
 import { openCreatePost } from "@/store/slices/uiSlice";
 import CreatePostModal from "@/components/common/CreatePostModal";
+import useBoardMode from "@/hooks/useBoardMode";
 
 function DefaultLayout() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
+  const { enabled: boardMode } = useBoardMode();
 
-  // Bước 5 sẽ thay bằng mở modal tạo bài viết
   const handleCreate = () => {
     if (isAuthenticated) dispatch(openCreatePost());
     else navigate(ROUTES.LOGIN);
@@ -27,18 +28,23 @@ function DefaultLayout() {
     <div
       className={cn(
         "bg-background min-h-dvh",
-        isAuthenticated && "lg:pl-75 xl:pr-95",
+        isAuthenticated && "lg:pl-75",
+        isAuthenticated && !boardMode && "xl:pr-95",
       )}
     >
       <MobileHeader />
       <Sidebar items={items} onCreate={handleCreate} />
 
-      {/* pb chừa chỗ cho bottom nav trên mobile */}
-      <main className="mx-auto w-full max-w-160 pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0">
+      <main
+        className={cn(
+          "w-full pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0",
+          !boardMode && "mx-auto max-w-160",
+        )}
+      >
         <Outlet />
       </main>
 
-      {isAuthenticated && <RightSidebar />}
+      {isAuthenticated && !boardMode && <RightSidebar />}
       <BottomNav items={items} />
       {isAuthenticated && <CreatePostModal />}
     </div>
