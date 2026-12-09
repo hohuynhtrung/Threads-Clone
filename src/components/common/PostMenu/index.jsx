@@ -37,15 +37,24 @@ import {
   muteUser,
   selectIsMuted,
   unmuteUser,
+  selectIsRestricted,
+  toggleRestrict,
+  deletePost,
 } from "@/store/slices/interactionSlice";
+import ConfirmDialog from "@/components/common/ConfirmDialog";
 
 function PostMenu({ post }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const [open, setOpen] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const isMe = useSelector((state) => state.auth.user?.id === post.user_id);
   const requireAuth = useRequireAuth();
   const isMuted = useSelector((state) => selectIsMuted(state, post.user));
+  const isRestricted = useSelector((state) =>
+    selectIsRestricted(state, post.user),
+  );
   const { isSaved, save } = usePostInteractions(post);
   const {
     canEdit,
@@ -70,6 +79,28 @@ function PostMenu({ post }) {
     setOpen(next);
   };
 
+  const handleDelete = () => {
+    if (!window.confirm(t("postMenu.deleteConfirm"))) return;
+
+    dispatch(deletePost(post))
+      .then(() => toast.success(t("postMenu.deleted")))
+      .catch((error) =>
+        toast.error(error?.response?.data?.message || t("common.error")),
+      );
+  };
+
+  const handleConfirmDelete = async () => {
+    setDeleting(true);
+    try {
+      await dispatch(deletePost(post));
+      setConfirmOpen(false);
+      toast.success(t("postMenu.deleted"));
+    } catch (error) {
+      setDeleting(false);
+      toast.error(error?.response?.data?.message || t("common.error"));
+    }
+  };
+
   const saveRow = (
     <MenuRow
       label={isSaved ? t("post.unsave") : t("post.save")}
@@ -79,173 +110,191 @@ function PostMenu({ post }) {
   );
 
   return (
-    <DropdownMenu open={open} onOpenChange={handleOpenChange}>
-      <DropdownMenuTrigger
-        render={
-          <button
-            type="button"
-            aria-label={t("post.more")}
-            className="text-muted-foreground hover:bg-accent/60 ml-auto flex size-8 items-center justify-center rounded-full"
-          />
-        }
-      >
-        <Ellipsis className="size-5" />
-      </DropdownMenuTrigger>
+    <>
+      <DropdownMenu open={open} onOpenChange={handleOpenChange}>
+        <DropdownMenuTrigger
+          render={
+            <button
+              type="button"
+              aria-label={t("post.more")}
+              className="text-muted-foreground hover:bg-accent/60 ml-auto flex size-8 items-center justify-center rounded-full"
+            />
+          }
+        >
+          <Ellipsis className="size-5" />
+        </DropdownMenuTrigger>
 
-      <DropdownMenuContent
-        align="end"
-        className="w-72 rounded-2xl p-1.5"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <DropdownMenuGroup>
-          <MenuRow
-            label={t("postMenu.askAI")}
-            icon={Sparkles}
-            onClick={comingSoon}
-          />
-        </DropdownMenuGroup>
+        <DropdownMenuContent
+          align="end"
+          className="w-72 rounded-2xl p-1.5"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <DropdownMenuGroup>
+            <MenuRow
+              label={t("postMenu.askAI")}
+              icon={Sparkles}
+              onClick={comingSoon}
+            />
+          </DropdownMenuGroup>
 
-        {isMe ? (
-          <>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <MenuRow
-                label={t("postMenu.insights")}
-                icon={ChartNoAxesColumn}
-                onClick={comingSoon}
-              />
-            </DropdownMenuGroup>
+          {isMe ? (
+            <>
+              <DropdownMenuSeparator />
+              <DropdownMenuGroup>
+                <MenuRow
+                  label={t("postMenu.insights")}
+                  icon={ChartNoAxesColumn}
+                  onClick={comingSoon}
+                />
+              </DropdownMenuGroup>
 
-            {canEdit && (
-              <>
-                <DropdownMenuSeparator />
-                <DropdownMenuGroup>
-                  <MenuRow
-                    label={t("postMenu.edit")}
-                    trailing={editLabel}
-                    onClick={() => dispatch(openEditPost(post))}
-                  />
-                </DropdownMenuGroup>
-              </>
-            )}
+              {canEdit && (
+                <>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuGroup>
+                    <MenuRow
+                      label={t("postMenu.edit")}
+                      trailing={editLabel}
+                      onClick={() => dispatch(openEditPost(post))}
+                    />
+                  </DropdownMenuGroup>
+                </>
+              )}
 
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <MenuRow
-                label={t("postMenu.copyLink")}
-                icon={Link2}
-                onClick={copyLink}
-              />
-              <MenuRow
-                label={t("postMenu.embed")}
-                icon={Braces}
-                onClick={comingSoon}
-              />
-            </DropdownMenuGroup>
+              <DropdownMenuSeparator />
+              <DropdownMenuGroup>
+                <MenuRow
+                  label={t("postMenu.copyLink")}
+                  icon={Link2}
+                  onClick={copyLink}
+                />
+                <MenuRow
+                  label={t("postMenu.embed")}
+                  icon={Braces}
+                  onClick={comingSoon}
+                />
+              </DropdownMenuGroup>
 
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              {saveRow}
-              <MenuRow
-                label={t("postMenu.pin")}
-                icon={Pin}
-                onClick={comingSoon}
-              />
-              <MenuRow
-                label={t("postMenu.archive")}
-                icon={History}
-                onClick={comingSoon}
-              />
-              <MenuRow
-                label={t("postMenu.hideCounts")}
-                icon={HeartOff}
-                onClick={comingSoon}
-              />
-              <MenuRow
-                label={t("postMenu.postOptions")}
-                icon={ChevronRight}
-                onClick={comingSoon}
-              />
-            </DropdownMenuGroup>
+              <DropdownMenuSeparator />
+              <DropdownMenuGroup>
+                {saveRow}
+                <MenuRow
+                  label={t("postMenu.pin")}
+                  icon={Pin}
+                  onClick={comingSoon}
+                />
+                <MenuRow
+                  label={t("postMenu.archive")}
+                  icon={History}
+                  onClick={comingSoon}
+                />
+                <MenuRow
+                  label={t("postMenu.hideCounts")}
+                  icon={HeartOff}
+                  onClick={comingSoon}
+                />
+                <MenuRow
+                  label={t("postMenu.postOptions")}
+                  icon={ChevronRight}
+                  onClick={comingSoon}
+                />
+              </DropdownMenuGroup>
 
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <MenuRow
-                label={t("postMenu.delete")}
-                icon={Trash2}
-                danger
-                onClick={comingSoon}
-              />
-            </DropdownMenuGroup>
-          </>
-        ) : (
-          <>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <MenuRow
-                label={t("postMenu.copyLink")}
-                icon={Link2}
-                onClick={copyLink}
-              />
-              <MenuRow
-                label={t("postMenu.embed")}
-                icon={Braces}
-                onClick={comingSoon}
-              />
-            </DropdownMenuGroup>
+              <DropdownMenuSeparator />
+              <DropdownMenuGroup>
+                <MenuRow
+                  label={t("postMenu.delete")}
+                  icon={Trash2}
+                  danger
+                  onClick={() => setConfirmOpen(true)}
+                />
+              </DropdownMenuGroup>
+            </>
+          ) : (
+            <>
+              <DropdownMenuSeparator />
+              <DropdownMenuGroup>
+                <MenuRow
+                  label={t("postMenu.copyLink")}
+                  icon={Link2}
+                  onClick={copyLink}
+                />
+                <MenuRow
+                  label={t("postMenu.embed")}
+                  icon={Braces}
+                  onClick={comingSoon}
+                />
+              </DropdownMenuGroup>
 
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              {saveRow}
-              <MenuRow
-                label={t("postMenu.notInterested")}
-                icon={EyeOff}
-                onClick={comingSoon}
-              />
-            </DropdownMenuGroup>
+              <DropdownMenuSeparator />
+              <DropdownMenuGroup>
+                {saveRow}
+                <MenuRow
+                  label={t("postMenu.notInterested")}
+                  icon={EyeOff}
+                  onClick={comingSoon}
+                />
+              </DropdownMenuGroup>
 
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <MenuRow
-                label={t("postMenu.addToFeed")}
-                icon={ChevronRight}
-                onClick={comingSoon}
-              />
-            </DropdownMenuGroup>
+              <DropdownMenuSeparator />
+              <DropdownMenuGroup>
+                <MenuRow
+                  label={t("postMenu.addToFeed")}
+                  icon={ChevronRight}
+                  onClick={comingSoon}
+                />
+              </DropdownMenuGroup>
 
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <MenuRow
-                label={isMuted ? t("postMenu.unmute") : t("postMenu.mute")}
-                icon={UserX}
-                onClick={() =>
-                  requireAuth(() =>
-                    dispatch(isMuted ? unmuteUser(post) : muteUser(post)),
-                  )
-                }
-              />
-              <MenuRow
-                label={t("postMenu.restrict")}
-                icon={UserCog}
-                onClick={comingSoon}
-              />
-              <MenuRow
-                label={t("postMenu.block")}
-                icon={Ban}
-                danger
-                onClick={comingSoon}
-              />
-              <MenuRow
-                label={t("postMenu.report")}
-                icon={Flag}
-                danger
-                onClick={comingSoon}
-              />
-            </DropdownMenuGroup>
-          </>
-        )}
-      </DropdownMenuContent>
-    </DropdownMenu>
+              <DropdownMenuSeparator />
+              <DropdownMenuGroup>
+                <MenuRow
+                  label={isMuted ? t("postMenu.unmute") : t("postMenu.mute")}
+                  icon={UserX}
+                  onClick={() =>
+                    requireAuth(() =>
+                      dispatch(isMuted ? unmuteUser(post) : muteUser(post)),
+                    )
+                  }
+                />
+                <MenuRow
+                  label={
+                    isRestricted
+                      ? t("postMenu.unrestrict")
+                      : t("postMenu.restrict")
+                  }
+                  icon={UserCog}
+                  onClick={() =>
+                    requireAuth(() => dispatch(toggleRestrict(post.user)))
+                  }
+                />
+                <MenuRow
+                  label={t("postMenu.block")}
+                  icon={Ban}
+                  danger
+                  onClick={comingSoon}
+                />
+                <MenuRow
+                  label={t("postMenu.report")}
+                  icon={Flag}
+                  danger
+                  onClick={comingSoon}
+                />
+              </DropdownMenuGroup>
+            </>
+          )}
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      <ConfirmDialog
+        open={confirmOpen}
+        onOpenChange={setConfirmOpen}
+        title={t("postMenu.deleteTitle")}
+        description={t("postMenu.deleteDesc")}
+        confirmLabel={t("postMenu.delete")}
+        loading={deleting}
+        onConfirm={handleConfirmDelete}
+      />
+    </>
   );
 }
 

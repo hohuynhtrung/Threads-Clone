@@ -10,6 +10,7 @@ const initialState = {
   posts: {},
   users: {},
   muteNotices: {},
+  deleted: {},
 };
 
 const slice = createSlice({
@@ -28,6 +29,9 @@ const slice = createSlice({
     hideMuteNotice(state, { payload: postId }) {
       delete state.muteNotices[postId];
     },
+    markDeleted(state, { payload: postId }) {
+      state.deleted[postId] = true;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -38,8 +42,13 @@ const slice = createSlice({
   },
 });
 
-export const { patchPost, patchUser, showMuteNotice, hideMuteNotice } =
-  slice.actions;
+export const {
+  patchPost,
+  patchUser,
+  showMuteNotice,
+  hideMuteNotice,
+  markDeleted,
+} = slice.actions;
 
 export default slice.reducer;
 
@@ -211,4 +220,34 @@ export const unmuteUser = (post) => (dispatch) => {
     },
     () => userService.setMute(userId, false),
   );
+};
+
+export const selectIsRestricted = (state, user) =>
+  state.interactions.users[user.id]?.isRestricted ??
+  !!user.is_restricted_by_auth;
+
+export const toggleRestrict = (user) => (dispatch, getState) => {
+  const prev = selectIsRestricted(getState(), user);
+  const next = !prev;
+  return run(
+    `restrict:${user.id}`,
+    () => dispatch(patchUser({ id: user.id, isRestricted: next })),
+    () => dispatch(patchUser({ id: user.id, isRestricted: prev })),
+    async () => {
+      await userService.setRestrict(user.id);
+      toast.success(
+        i18n.t(next ? "postMenu.restricted" : "postMenu.unrestricted", {
+          username: user.username,
+        }),
+      );
+    },
+  );
+};
+
+export const selectIsDeleted = (state, post) =>
+  !!state.interactions.deleted[post.id];
+
+export const deletePost = (post) => async (dispatch) => {
+  await postService.deletePost(post.id);
+  dispatch(markDeleted(post.id));
 };

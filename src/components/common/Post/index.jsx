@@ -2,6 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ROUTES } from "@/constants/routes";
 import { cn } from "@/lib/utils";
+import { useSelector } from "react-redux";
 import formatTimeAgo from "@/utils/formatTimeAgo";
 import AuthorAvatar from "./AuthorAvatar";
 import PostActions from "./PostActions";
@@ -10,8 +11,8 @@ import QuotedPost from "./QuotedPost";
 import VerifiedBadge from "./VerifiedBadge";
 import PostMenu from "@/components/common/PostMenu";
 import usePostContent from "@/hooks/usePostContent";
-import { useSelector } from "react-redux";
 import MutedNotice from "./MutedNotice";
+import { selectIsDeleted } from "@/store/slices/interactionSlice";
 
 function Post({
   post,
@@ -28,6 +29,7 @@ function Post({
   const isMuteNotice = useSelector(
     (state) => !!state.interactions.muteNotices[post.id],
   );
+  const isDeleted = useSelector((state) => selectIsDeleted(state, post));
 
   const handleOpen = (e) => {
     if (
@@ -41,6 +43,7 @@ function Post({
   };
 
   if (isMuteNotice) return <MutedNotice post={post} />;
+  if (isDeleted) return null;
 
   return (
     <article

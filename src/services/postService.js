@@ -55,6 +55,9 @@ const postService = {
 
   updatePost: async (id, { content }) =>
     (await httpRequest.put(`/posts/${id}`, { content })).data,
+
+  deletePost: async (id) =>
+    (await httpRequest.post(`/posts/${id}`, { _method: "DELETE" })).data,
 };
 
 export default postService;

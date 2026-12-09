@@ -13,14 +13,23 @@ import PostDetailMain from "./PostDetailMain";
 import ReplyBox from "./ReplyBox";
 import usePostDetail from "./usePostDetail";
 import ReplyThread from "./ReplyThread";
+import { useEffect } from "react";
+import { useSelector } from "react-redux";
+import { selectIsDeleted } from "@/store/slices/interactionSlice";
 
 function PostDetailContent({ postId }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { post, postStatus, retryPost, replies, loadMoreReplies, addReply } =
     usePostDetail(postId);
+  const isDeleted = useSelector((state) =>
+    post ? selectIsDeleted(state, post) : false,
+  );
 
-  // Có lịch sử thì quay lại, mở thẳng từ link thì về trang chủ
+  useEffect(() => {
+    if (isDeleted) handleBack();
+  }, [isDeleted]);
+
   const handleBack = () => {
     if (window.history.state?.idx > 0) navigate(-1);
     else navigate(ROUTES.HOME);
@@ -143,10 +152,8 @@ function PostDetailContent({ postId }) {
 function PostDetail() {
   const { username, postId } = useParams();
 
-  // URL hợp lệ có dạng /@username/post/123
   if (!username.startsWith("@") || !/^\d+$/.test(postId)) return <NotFound />;
 
-  // key: đổi bài viết thì reset toàn bộ state của trang
   return <PostDetailContent key={postId} postId={postId} />;
 }
 

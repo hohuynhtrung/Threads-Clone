@@ -2,7 +2,9 @@
   "common": {
     "error": "Đã có lỗi xảy ra, vui lòng thử lại.",
     "comingSoon": "Tính năng sắp ra mắt",
-    "back": "Quay lại"
+    "back": "Quay lại",
+    "cancel": "Hủy",
+    "confirm": "Xác nhận"
   },
   "more": {
     "appearance": "Giao diện",
@@ -253,7 +255,14 @@
     "linkCopied": "Đã sao chép liên kết.",
     "unmute": "Bỏ ẩn",
     "undo": "Hoàn tác",
-    "mutedNotice": "Bài viết từ {{username}} đã bị ẩn. Bạn có thể quản lý những người đã ẩn trong phần cài đặt."
+    "mutedNotice": "Bài viết từ {{username}} đã bị ẩn. Bạn có thể quản lý những người đã ẩn trong phần cài đặt.",
+    "unrestrict": "Bỏ hạn chế",
+    "restricted": "Đã hạn chế {{username}}.",
+    "unrestricted": "Đã bỏ hạn chế {{username}}.",
+    "deleteConfirm": "Xóa bài viết này? Bạn không thể hoàn tác thao tác này.",
+    "deleted": "Đã xóa bài viết.",
+    "deleteTitle": "Xóa bài viết?",
+    "deleteDesc": "Nếu bạn xóa bài viết này, bạn sẽ không thể khôi phục lại."
   },
   "editPost": {
     "title": "Chỉnh sửa bài viết",

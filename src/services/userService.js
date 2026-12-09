@@ -26,6 +26,9 @@ const userService = {
         active ? undefined : { _method: "DELETE" },
       )
     ).data,
+
+  setRestrict: async (id) =>
+    (await httpRequest.post(`/users/${id}/restrict`)).data,
 };
 
 export default userService;

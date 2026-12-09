@@ -8,6 +8,7 @@ import {
   register,
   updateProfile,
 } from "@/store/slices/authSlice";
+import { markDeleted } from "@/store/slices/interactionSlice";
 
 const PER_PAGE = 10;
 
@@ -108,6 +109,9 @@ const feedSlice = createSlice({
           if (post.user?.id === publicUser.id)
             post.user = { ...post.user, ...publicUser };
         });
+      })
+      .addCase(markDeleted, (state, action) => {
+        state.items = state.items.filter((post) => post.id !== action.payload);
       });
   },
 });
