@@ -250,7 +250,10 @@
     "restrict": "Hạn chế",
     "block": "Chặn",
     "report": "Báo cáo",
-    "linkCopied": "Đã sao chép liên kết."
+    "linkCopied": "Đã sao chép liên kết.",
+    "unmute": "Bỏ ẩn",
+    "undo": "Hoàn tác",
+    "mutedNotice": "Bài viết từ {{username}} đã bị ẩn. Bạn có thể quản lý những người đã ẩn trong phần cài đặt."
   },
   "editPost": {
     "title": "Chỉnh sửa bài viết",

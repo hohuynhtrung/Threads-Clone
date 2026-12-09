@@ -1,7 +1,5 @@
-import { Ellipsis } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import { ROUTES } from "@/constants/routes";
 import { cn } from "@/lib/utils";
 import formatTimeAgo from "@/utils/formatTimeAgo";
@@ -12,6 +10,8 @@ import QuotedPost from "./QuotedPost";
 import VerifiedBadge from "./VerifiedBadge";
 import PostMenu from "@/components/common/PostMenu";
 import usePostContent from "@/hooks/usePostContent";
+import { useSelector } from "react-redux";
+import MutedNotice from "./MutedNotice";
 
 function Post({
   post,
@@ -25,6 +25,9 @@ function Post({
   const { user, original_post: originalPost } = post;
   const detailPath = ROUTES.postDetail(user.username, post.id);
   const content = usePostContent(post);
+  const isMuteNotice = useSelector(
+    (state) => !!state.interactions.muteNotices[post.id],
+  );
 
   const handleOpen = (e) => {
     if (
@@ -36,6 +39,8 @@ function Post({
     if (window.getSelection()?.toString()) return;
     navigate(detailPath);
   };
+
+  if (isMuteNotice) return <MutedNotice post={post} />;
 
   return (
     <article

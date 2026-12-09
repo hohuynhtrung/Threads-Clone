@@ -1,7 +1,5 @@
-import { Ellipsis } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import AuthorAvatar from "@/components/common/Post/AuthorAvatar";
 import PostActions from "@/components/common/Post/PostActions";
 import PostMedia from "@/components/common/Post/PostMedia";
@@ -11,12 +9,17 @@ import { ROUTES } from "@/constants/routes";
 import formatTimeAgo from "@/utils/formatTimeAgo";
 import PostMenu from "@/components/common/PostMenu";
 import usePostContent from "@/hooks/usePostContent";
+import { useSelector } from "react-redux";
+import MutedNotice from "@/components/common/Post/MutedNotice";
 
 function PostDetailMain({ post }) {
   const { t, i18n } = useTranslation();
   const { user, original_post: originalPost } = post;
   const content = usePostContent(post);
-
+  const isMuteNotice = useSelector(
+    (state) => !!state.interactions.muteNotices[post.id],
+  );
+  if (isMuteNotice) return <MutedNotice post={post} />;
   return (
     <article className="px-5 pt-5 pb-3">
       <div className="flex items-center gap-3">
@@ -36,9 +39,9 @@ function PostDetailMain({ post }) {
         <PostMenu post={post} />
       </div>
 
-      {post.content && (
+      {content && (
         <p className="mt-3 text-[15px] leading-[1.45] wrap-break-word whitespace-pre-wrap">
-          {post.content}
+          {content}
         </p>
       )}
 

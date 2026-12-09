@@ -32,12 +32,20 @@ import useEditCountdown from "@/hooks/useEditCountdown";
 import usePostInteractions from "@/hooks/usePostInteractions";
 import { openEditPost } from "@/store/slices/uiSlice";
 import MenuRow from "./MenuRow";
+import useRequireAuth from "@/hooks/useRequireAuth";
+import {
+  muteUser,
+  selectIsMuted,
+  unmuteUser,
+} from "@/store/slices/interactionSlice";
 
 function PostMenu({ post }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const [open, setOpen] = useState(false);
   const isMe = useSelector((state) => state.auth.user?.id === post.user_id);
+  const requireAuth = useRequireAuth();
+  const isMuted = useSelector((state) => selectIsMuted(state, post.user));
   const { isSaved, save } = usePostInteractions(post);
   const {
     canEdit,
@@ -208,9 +216,13 @@ function PostMenu({ post }) {
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <MenuRow
-                label={t("postMenu.mute")}
+                label={isMuted ? t("postMenu.unmute") : t("postMenu.mute")}
                 icon={UserX}
-                onClick={comingSoon}
+                onClick={() =>
+                  requireAuth(() =>
+                    dispatch(isMuted ? unmuteUser(post) : muteUser(post)),
+                  )
+                }
               />
               <MenuRow
                 label={t("postMenu.restrict")}

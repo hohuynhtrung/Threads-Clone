@@ -18,6 +18,14 @@ const userService = {
         ? httpRequest.post(`/users/${id}/follow`)
         : httpRequest.delete(`/users/${id}/follow`))
     ).data,
+
+  setMute: async (id, active) =>
+    (
+      await httpRequest.post(
+        `/users/${id}/mute`,
+        active ? undefined : { _method: "DELETE" },
+      )
+    ).data,
 };
 
 export default userService;

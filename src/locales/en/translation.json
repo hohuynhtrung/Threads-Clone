@@ -251,7 +251,10 @@
     "restrict": "Restrict",
     "block": "Block",
     "report": "Report",
-    "linkCopied": "Link copied."
+    "linkCopied": "Link copied.",
+    "unmute": "Unmute",
+    "undo": "Undo",
+    "mutedNotice": "Posts from {{username}} are muted. You can manage who you mute in settings."
   },
   "editPost": {
     "title": "Edit post",

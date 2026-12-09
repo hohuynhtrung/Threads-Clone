@@ -9,6 +9,7 @@ import getApiError from "@/utils/getApiError";
 const initialState = {
   posts: {},
   users: {},
+  muteNotices: {},
 };
 
 const slice = createSlice({
@@ -18,8 +19,14 @@ const slice = createSlice({
     patchPost(state, { payload: { id, ...patch } }) {
       state.posts[id] = { ...state.posts[id], ...patch };
     },
-    patchUser(state, { payload: { id, isFollowed } }) {
-      state.users[id] = { isFollowed };
+    patchUser(state, { payload: { id, isFollowed, ...patch } }) {
+      state.users[id] = { isFollowed, ...state.users[id], ...patch };
+    },
+    showMuteNotice(state, { payload: postId }) {
+      state.muteNotices[postId] = true;
+    },
+    hideMuteNotice(state, { payload: postId }) {
+      delete state.muteNotices[postId];
     },
   },
   extraReducers: (builder) => {
@@ -31,7 +38,9 @@ const slice = createSlice({
   },
 });
 
-export const { patchPost, patchUser } = slice.actions;
+export const { patchPost, patchUser, showMuteNotice, hideMuteNotice } =
+  slice.actions;
+
 export default slice.reducer;
 
 export function selectPostView(state, post) {
@@ -167,4 +176,39 @@ export const editPost = (post, content) => async (dispatch) => {
   const res = await postService.updatePost(post.id, { content });
   dispatch(patchPost({ id: post.id, content: res.data?.content ?? content }));
   return res.data;
+};
+
+export const selectIsMuted = (state, user) =>
+  state.interactions.users[user.id]?.isMuted ?? !!user.is_muted_by_auth;
+
+export const muteUser = (post) => (dispatch) => {
+  const userId = post.user.id;
+  return run(
+    `mute:${userId}`,
+    () => {
+      dispatch(patchUser({ id: userId, isMuted: true }));
+      dispatch(showMuteNotice(post.id));
+    },
+    () => {
+      dispatch(patchUser({ id: userId, isMuted: false }));
+      dispatch(hideMuteNotice(post.id));
+    },
+    () => userService.setMute(userId, false === false),
+  );
+};
+
+export const unmuteUser = (post) => (dispatch) => {
+  const userId = post.user.id;
+  return run(
+    `mute:${userId}`,
+    () => {
+      dispatch(patchUser({ id: userId, isMuted: false }));
+      dispatch(hideMuteNotice(post.id));
+    },
+    () => {
+      dispatch(patchUser({ id: userId, isMuted: true }));
+      dispatch(showMuteNotice(post.id));
+    },
+    () => userService.setMute(userId, false),
+  );
 };
