@@ -6,6 +6,7 @@ export const ROUTES = {
   REGISTER: "/register",
   FORGOT_PASSWORD: "/forgot-password",
   RESET_PASSWORD: "/reset-password",
+  INSIGHTS: "/insights",
   LIKED: "/liked",
   SAVED: "/saved",
   profile: (username) => `/@${username}`,

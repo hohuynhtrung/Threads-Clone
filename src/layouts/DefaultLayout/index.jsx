@@ -1,6 +1,5 @@
-import { Outlet, useNavigate } from "react-router-dom";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import BottomNav from "./BottomNav";
 import MobileHeader from "./MobileHeader";
@@ -18,6 +17,8 @@ function DefaultLayout() {
   const navigate = useNavigate();
   const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
   const { enabled: boardMode } = useBoardMode();
+  const { pathname } = useLocation();
+  const wide = pathname === ROUTES.INSIGHTS;
 
   const handleCreate = () => {
     if (isAuthenticated) dispatch(openCreatePost());
@@ -30,7 +31,7 @@ function DefaultLayout() {
       className={cn(
         "bg-background min-h-dvh",
         isAuthenticated && "lg:pl-75",
-        isAuthenticated && !boardMode && "xl:pr-95",
+        isAuthenticated && !boardMode && !wide && "xl:pr-95",
       )}
     >
       <MobileHeader />
@@ -39,13 +40,13 @@ function DefaultLayout() {
       <main
         className={cn(
           "w-full pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0",
-          !boardMode && "mx-auto max-w-160",
+          !boardMode && !wide && "mx-auto max-w-160",
         )}
       >
         <Outlet />
       </main>
 
-      {isAuthenticated && !boardMode && <RightSidebar />}
+      {isAuthenticated && !boardMode && !wide && <RightSidebar />}
       <BottomNav items={items} />
       {isAuthenticated && <CreatePostModal />}
       {isAuthenticated && <EditPostModal />}

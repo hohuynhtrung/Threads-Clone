@@ -272,5 +272,39 @@
     "ghost": "Ghost post",
     "success": "Post updated.",
     "discardConfirm": "Discard changes?"
+  },
+  "insights": {
+    "overview": "Overview",
+    "overviewDesc": "Profile, viewer, and follower insights",
+    "last30": "Last 30 days",
+    "exportPdf": "Export as PDF",
+    "summary": "Summary",
+    "viewers": "Viewers",
+    "info": "Info",
+    "noThreads": "No threads yet",
+    "noReplies": "No replies yet",
+    "type": { "all": "All", "threads": "Threads", "replies": "Replies" },
+    "sort": {
+      "latest": "Latest posts",
+      "views": "Most views",
+      "likes": "Most likes",
+      "replies": "Most replies"
+    },
+    "stats": {
+      "views": "Views",
+      "viewers": "Viewers",
+      "netFollowers": "Net followers",
+      "interactions": "Interactions"
+    },
+    "since": "{{percent}} since {{date}}",
+    "viewerTypes": "Viewer types",
+    "viewerTypeLabels": {
+      "followers": "Followers",
+      "nonFollowers": "Non-followers"
+    },
+    "mostActive": "Most active times",
+    "timeZoneNote": "Shown in your current time zone ({{zone}})",
+    "noData": "No data yet",
+    "viewersCount": "{{count}} viewers"
   }
 }

@@ -12,19 +12,16 @@ function App() {
   const isInitialized = useSelector((state) => state.auth.isInitialized);
   const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
 
-  // Khôi phục phiên khi mở app (thiếu effect này thì spinner quay mãi)
   useEffect(() => {
     dispatch(initAuth());
   }, [dispatch]);
 
-  // Refresh token hết hạn -> interceptor phát sự kiện này
   useEffect(() => {
     const handleLogout = () => dispatch(clearAuth());
     window.addEventListener(AUTH_LOGOUT_EVENT, handleLogout);
     return () => window.removeEventListener(AUTH_LOGOUT_EVENT, handleLogout);
   }, [dispatch]);
 
-  // Tải danh sách cột sau khi đăng nhập
   useEffect(() => {
     if (isAuthenticated) dispatch(fetchColumns());
   }, [isAuthenticated, dispatch]);

@@ -38,7 +38,13 @@ export default function useSidebarItems() {
       icon: User,
       labelKey: "Profile",
     },
-    { key: "insights", icon: ChartNoAxesColumn, labelKey: "nav.insights" },
+    {
+      key: "insights",
+      to: ROUTES.INSIGHTS,
+      icon: ChartNoAxesColumn,
+      fillWhenActive: true,
+      labelKey: "nav.insights",
+    },
   ];
 
   const feedItems = [

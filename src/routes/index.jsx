@@ -16,6 +16,7 @@ import ForgotPassword from "@/pages/ForgotPassword";
 import ResetPassword from "@/pages/ResetPassword";
 import Liked from "@/pages/Liked";
 import Saved from "@/pages/Saved";
+import Insights from "@/pages/Insights";
 
 const routes = [
   {
@@ -29,6 +30,7 @@ const routes = [
         element: <PrivateRoute />,
         children: [
           { path: ROUTES.ACTIVITY, element: <Activity /> },
+          { path: ROUTES.INSIGHTS, element: <Insights /> },
           { path: ROUTES.LIKED, element: <Liked /> },
           { path: ROUTES.SAVED, element: <Saved /> },
         ],

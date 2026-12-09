@@ -271,5 +271,39 @@
     "ghost": "Bài viết ẩn",
     "success": "Đã cập nhật bài viết.",
     "discardConfirm": "Bỏ các thay đổi?"
+  },
+  "insights": {
+    "overview": "Tổng quan",
+    "overviewDesc": "Thông tin chi tiết về trang cá nhân, người xem và người theo dõi",
+    "last30": "30 ngày qua",
+    "exportPdf": "Xuất PDF",
+    "summary": "Tóm tắt",
+    "viewers": "Người xem",
+    "info": "Thông tin",
+    "noThreads": "Chưa có thread nào",
+    "noReplies": "Chưa có phản hồi nào",
+    "type": { "all": "Tất cả", "threads": "Thread", "replies": "Phản hồi" },
+    "sort": {
+      "latest": "Bài mới nhất",
+      "views": "Nhiều lượt xem nhất",
+      "likes": "Nhiều lượt thích nhất",
+      "replies": "Nhiều phản hồi nhất"
+    },
+    "stats": {
+      "views": "Lượt xem",
+      "viewers": "Người xem",
+      "netFollowers": "Người theo dõi ròng",
+      "interactions": "Lượt tương tác"
+    },
+    "since": "{{percent}} kể từ {{date}}",
+    "viewerTypes": "Loại người xem",
+    "viewerTypeLabels": {
+      "followers": "Người theo dõi",
+      "nonFollowers": "Người không theo dõi"
+    },
+    "mostActive": "Khung giờ hoạt động nhiều nhất",
+    "timeZoneNote": "Hiển thị theo múi giờ hiện tại của bạn ({{zone}})",
+    "noData": "Chưa có dữ liệu",
+    "viewersCount": "{{count}} người xem"
   }
 }
