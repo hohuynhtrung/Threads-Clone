@@ -159,3 +159,12 @@ export const toggleSave = (post) => async (dispatch, getState) => {
     inflight.delete(key);
   }
 };
+
+export const selectPostContent = (state, post) =>
+  state.interactions.posts[post.id]?.content ?? post.content;
+
+export const editPost = (post, content) => async (dispatch) => {
+  const res = await postService.updatePost(post.id, { content });
+  dispatch(patchPost({ id: post.id, content: res.data?.content ?? content }));
+  return res.data;
+};

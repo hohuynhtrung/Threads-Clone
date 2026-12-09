@@ -233,5 +233,32 @@
     "topics": "Topics",
     "profiles": "Profiles",
     "error": "Couldn't load search results."
+  },
+  "postMenu": {
+    "askAI": "Ask Meta AI",
+    "insights": "Insights",
+    "edit": "Edit",
+    "copyLink": "Copy link",
+    "embed": "Get embed code",
+    "pin": "Pin to profile",
+    "archive": "Archive",
+    "hideCounts": "Hide like and share counts",
+    "postOptions": "Post options",
+    "delete": "Delete",
+    "notInterested": "Not interested",
+    "addToFeed": "Add to feed",
+    "mute": "Mute",
+    "restrict": "Restrict",
+    "block": "Block",
+    "report": "Report",
+    "linkCopied": "Link copied."
+  },
+  "editPost": {
+    "title": "Edit post",
+    "description": "Edit the content of your post",
+    "done": "Done",
+    "ghost": "Ghost post",
+    "success": "Post updated.",
+    "discardConfirm": "Discard changes?"
   }
 }

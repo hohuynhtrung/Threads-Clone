@@ -11,6 +11,7 @@ import { ROUTES } from "@/constants/routes";
 import { openCreatePost } from "@/store/slices/uiSlice";
 import CreatePostModal from "@/components/common/CreatePostModal";
 import useBoardMode from "@/hooks/useBoardMode";
+import EditPostModal from "@/components/common/EditPostModal";
 
 function DefaultLayout() {
   const dispatch = useDispatch();
@@ -47,6 +48,7 @@ function DefaultLayout() {
       {isAuthenticated && !boardMode && <RightSidebar />}
       <BottomNav items={items} />
       {isAuthenticated && <CreatePostModal />}
+      {isAuthenticated && <EditPostModal />}
     </div>
   );
 }

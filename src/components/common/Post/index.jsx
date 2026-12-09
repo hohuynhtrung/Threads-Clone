@@ -10,6 +10,8 @@ import PostActions from "./PostActions";
 import PostMedia from "./PostMedia";
 import QuotedPost from "./QuotedPost";
 import VerifiedBadge from "./VerifiedBadge";
+import PostMenu from "@/components/common/PostMenu";
+import usePostContent from "@/hooks/usePostContent";
 
 function Post({
   post,
@@ -22,6 +24,7 @@ function Post({
   const navigate = useNavigate();
   const { user, original_post: originalPost } = post;
   const detailPath = ROUTES.postDetail(user.username, post.id);
+  const content = usePostContent(post);
 
   const handleOpen = (e) => {
     if (
@@ -44,7 +47,6 @@ function Post({
         bordered && "border-b last:border-b-0",
       )}
     >
-      {/* Cột avatar + đường dọc nối xuống reply con */}
       <div className="flex flex-col items-center self-stretch">
         <AuthorAvatar
           user={user}
@@ -77,19 +79,12 @@ function Post({
             </span>
           )}
 
-          <button
-            type="button"
-            aria-label={t("post.more")}
-            onClick={() => toast.info(t("common.comingSoon"))}
-            className="text-muted-foreground hover:bg-accent/60 ml-auto flex size-8 items-center justify-center rounded-full"
-          >
-            <Ellipsis className="size-5" />
-          </button>
+          <PostMenu post={post} />
         </div>
 
-        {post.content && (
+        {content && (
           <p className="mt-0.5 text-[15px] leading-[1.4] wrap-break-word whitespace-pre-wrap">
-            {post.content}
+            {content}
           </p>
         )}
 

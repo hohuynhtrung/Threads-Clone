@@ -9,10 +9,13 @@ import QuotedPost from "@/components/common/Post/QuotedPost";
 import VerifiedBadge from "@/components/common/Post/VerifiedBadge";
 import { ROUTES } from "@/constants/routes";
 import formatTimeAgo from "@/utils/formatTimeAgo";
+import PostMenu from "@/components/common/PostMenu";
+import usePostContent from "@/hooks/usePostContent";
 
 function PostDetailMain({ post }) {
   const { t, i18n } = useTranslation();
   const { user, original_post: originalPost } = post;
+  const content = usePostContent(post);
 
   return (
     <article className="px-5 pt-5 pb-3">
@@ -30,18 +33,11 @@ function PostDetailMain({ post }) {
             {formatTimeAgo(post.created_at, t, i18n.resolvedLanguage)}
           </span>
         </div>
-        <button
-          type="button"
-          aria-label={t("post.more")}
-          onClick={() => toast.info(t("common.comingSoon"))}
-          className="text-muted-foreground hover:bg-accent/60 flex size-8 items-center justify-center rounded-full"
-        >
-          <Ellipsis className="size-5" />
-        </button>
+        <PostMenu post={post} />
       </div>
 
       {post.content && (
-        <p className="mt-3 text-[15px] leading-[1.45] break-words whitespace-pre-wrap">
+        <p className="mt-3 text-[15px] leading-[1.45] wrap-break-word whitespace-pre-wrap">
           {post.content}
         </p>
       )}

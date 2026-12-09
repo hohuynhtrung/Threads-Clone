@@ -52,6 +52,9 @@ const postService = {
     ).data,
 
   toggleSave: async (id) => (await httpRequest.post(`/posts/${id}/save`)).data,
+
+  updatePost: async (id, { content }) =>
+    (await httpRequest.put(`/posts/${id}`, { content })).data,
 };
 
 export default postService;

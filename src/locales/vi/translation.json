@@ -232,5 +232,32 @@
     "topics": "Chủ đề",
     "profiles": "Hồ sơ",
     "error": "Không tải được kết quả tìm kiếm."
+  },
+  "postMenu": {
+    "askAI": "Hỏi Meta AI",
+    "insights": "Thông tin chi tiết",
+    "edit": "Chỉnh sửa",
+    "copyLink": "Sao chép liên kết",
+    "embed": "Lấy mã nhúng",
+    "pin": "Ghim lên trang cá nhân",
+    "archive": "Lưu trữ",
+    "hideCounts": "Ẩn số lượt thích và chia sẻ",
+    "postOptions": "Tùy chọn bài viết",
+    "delete": "Xóa",
+    "notInterested": "Không quan tâm",
+    "addToFeed": "Thêm vào bảng feed",
+    "mute": "Ẩn",
+    "restrict": "Hạn chế",
+    "block": "Chặn",
+    "report": "Báo cáo",
+    "linkCopied": "Đã sao chép liên kết."
+  },
+  "editPost": {
+    "title": "Chỉnh sửa bài viết",
+    "description": "Chỉnh sửa nội dung bài viết của bạn",
+    "done": "Xong",
+    "ghost": "Bài viết ẩn",
+    "success": "Đã cập nhật bài viết.",
+    "discardConfirm": "Bỏ các thay đổi?"
   }
 }

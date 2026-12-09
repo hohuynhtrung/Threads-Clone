@@ -3,7 +3,12 @@ import { clearAuth, logout } from "@/store/slices/authSlice";
 
 const uiSlice = createSlice({
   name: "ui",
-  initialState: { createPostOpen: false, quoteTarget: null },
+  initialState: {
+    createPostOpen: false,
+    quoteTarget: null,
+    editPostOpen: false,
+    editTarget: null,
+  },
   reducers: {
     openCreatePost(state) {
       state.createPostOpen = true;
@@ -16,16 +21,30 @@ const uiSlice = createSlice({
     closeCreatePost(state) {
       state.createPostOpen = false;
     },
+    openEditPost(state, action) {
+      state.editPostOpen = true;
+      state.editTarget = action.payload;
+    },
+    closeEditPost(state) {
+      state.editPostOpen = false;
+    },
   },
   extraReducers: (builder) => {
     const reset = (state) => {
       state.createPostOpen = false;
       state.quoteTarget = null;
+      state.editPostOpen = false;
+      state.editTarget = null;
     };
     builder.addCase(logout.fulfilled, reset).addCase(clearAuth, reset);
   },
 });
 
-export const { openCreatePost, openQuotePost, closeCreatePost } =
-  uiSlice.actions;
+export const {
+  openCreatePost,
+  openQuotePost,
+  closeCreatePost,
+  openEditPost,
+  closeEditPost,
+} = uiSlice.actions;
 export default uiSlice.reducer;
