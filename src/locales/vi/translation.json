@@ -226,5 +226,11 @@
     "add": "Thêm làm cột",
     "remove": "Xóa cột",
     "none": "Bạn đã thêm tất cả các cột."
+  },
+  "search": {
+    "noResults": "Không tìm thấy kết quả cho \"{{query}}\"",
+    "topics": "Chủ đề",
+    "profiles": "Hồ sơ",
+    "error": "Không tải được kết quả tìm kiếm."
   }
 }

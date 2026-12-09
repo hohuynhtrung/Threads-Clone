@@ -3,9 +3,10 @@ import { useStore } from "react-redux";
 import postService from "@/services/postService";
 import getApiError from "@/utils/getApiError";
 
-const PER_PAGE = 10;
+const PER_PAGE = 30;
 const BATCH = 10;
-const MAX_PAGES = 20;
+const PAGES_PER_LOAD = 2;
+const MAX_PAGES = 5;
 
 const isMine = (post, userId) => Number(post.user_id) === Number(userId);
 
@@ -37,7 +38,13 @@ export default function useProfilePosts(userId) {
 
     const collected = [];
     try {
-      while (collected.length < BATCH && !cursorRef.current.done) {
+      let pagesThisLoad = 0;
+      while (
+        collected.length < BATCH &&
+        !cursorRef.current.done &&
+        pagesThisLoad < PAGES_PER_LOAD
+      ) {
+        pagesThisLoad += 1;
         const page = cursorRef.current.nextPage;
         const res = await postService.getFeed(
           { page, per_page: PER_PAGE },

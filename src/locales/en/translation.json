@@ -227,5 +227,11 @@
     "add": "Add as column",
     "remove": "Remove column",
     "none": "All columns have been added."
+  },
+  "search": {
+    "noResults": "No results for \"{{query}}\"",
+    "topics": "Topics",
+    "profiles": "Profiles",
+    "error": "Couldn't load search results."
   }
 }

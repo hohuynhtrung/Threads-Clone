@@ -15,7 +15,14 @@ const cornerMask = {
   backgroundRepeat: "no-repeat",
 };
 
-function PageContainer({ title, actions, onBack, className, children }) {
+function PageContainer({
+  title,
+  headerContent,
+  actions,
+  onBack,
+  className,
+  children,
+}) {
   const { t } = useTranslation();
   const column = useColumnContext();
 
@@ -30,14 +37,24 @@ function PageContainer({ title, actions, onBack, className, children }) {
     </button>
   );
 
+  const heading = (
+    <div
+      className={cn(
+        "flex items-center gap-3",
+        headerContent && "min-w-0 flex-1",
+      )}
+    >
+      {backButton}
+      {headerContent ?? <h1 className="text-[17px] font-semibold">{title}</h1>}
+    </div>
+  );
+
+  // Trong cột: tiêu đề cố định, card có thanh cuộn riêng
   if (column) {
     return (
       <div className="flex h-full flex-col">
-        <header className="flex h-14 shrink-0 items-center justify-between px-6">
-          <div className="flex items-center gap-3">
-            {backButton}
-            <h1 className="text-[17px] font-semibold">{title}</h1>
-          </div>
+        <header className="relative z-30 flex h-14 shrink-0 items-center justify-between gap-2 px-6">
+          {heading}
           {actions && <div className="flex items-center gap-1">{actions}</div>}
         </header>
 
@@ -59,14 +76,11 @@ function PageContainer({ title, actions, onBack, className, children }) {
     <div>
       <header
         className={cn(
-          "bg-background sticky top-14 z-20 flex h-14 items-center px-2 md:top-0 md:justify-between md:px-6",
-          onBack ? "justify-between" : "justify-center",
+          "bg-background sticky top-14 z-30 flex h-14 items-center gap-2 px-2 md:top-0 md:justify-between md:px-6",
+          onBack || headerContent ? "justify-between" : "justify-center",
         )}
       >
-        <div className="flex items-center gap-3">
-          {backButton}
-          <h1 className="text-[17px] font-semibold">{title}</h1>
-        </div>
+        {heading}
         {actions && (
           <div className="hidden items-center gap-1 md:flex">{actions}</div>
         )}

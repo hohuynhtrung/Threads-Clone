@@ -4,9 +4,13 @@ import useColumns from "@/hooks/useColumns";
 import { ColumnContext } from "@/providers/ColumnProvider/ColumnContext";
 import { COLUMN_COMPONENTS } from "./registry";
 
-// Không chuyển cuộn khi con trỏ đang ở các vùng này (chúng tự xử lý cuộn)
-const IGNORE_SELECTOR =
-  "[data-column-scroll], aside, [role='dialog'], [role='menu'], [role='listbox'], [data-radix-popper-content-wrapper], textarea";
+const OVERLAY_SELECTOR =
+  "[role='dialog'], [role='menu'], [role='listbox'], [data-radix-popper-content-wrapper]";
+
+// Không chuyển cuộn dọc khi con trỏ ở các vùng tự cuộn
+const IGNORE_SELECTOR = `[data-column-scroll], aside, textarea, ${OVERLAY_SELECTOR}`;
+
+const toPixels = (value, deltaMode) => (deltaMode === 1 ? value * 16 : value);
 
 function ColumnShell({ columnKey, scrollers, activeKey }) {
   const scrollRef = useRef(null);
@@ -43,17 +47,33 @@ function ColumnsBoard() {
   // Lăn chuột ở vùng trống (khe giữa các cột, tiêu đề...) thì cuộn cột đang hoạt động
   useEffect(() => {
     const onWheel = (e) => {
-      if (e.defaultPrevented || e.ctrlKey || e.shiftKey) return;
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      if (document.body.hasAttribute("data-scroll-locked")) return;
+      if (e.defaultPrevented || e.ctrlKey) return;
+      if (document.body.hasAttribute("data-scroll-locked")) return; // đang mở modal
+      if (e.target instanceof Element && e.target.closest(OVERLAY_SELECTOR))
+        return;
+
+      // Shift + lăn chuột: cuộn bảng theo chiều ngang (kể cả khi đang ở trên một cột)
+      if (e.shiftKey) {
+        const board = boardRef.current;
+        if (!board) return;
+        // Windows thường báo deltaY, macOS báo deltaX khi giữ Shift
+        const delta = toPixels(e.deltaY || e.deltaX, e.deltaMode);
+        const before = board.scrollLeft;
+        board.scrollLeft += delta;
+        if (board.scrollLeft !== before) e.preventDefault();
+        return;
+      }
+
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // vuốt ngang bằng touchpad
       if (e.target instanceof Element && e.target.closest(IGNORE_SELECTOR))
         return;
 
+      // Lăn chuột ở vùng trống: cuộn cột đang hoạt động (mặc định home)
       const el = (scrollers.get(activeKey.current) ?? scrollers.get("home"))
         ?.current;
       if (!el) return;
 
-      const delta = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+      const delta = toPixels(e.deltaY, e.deltaMode);
       const before = el.scrollTop;
       el.scrollTop += delta;
       if (el.scrollTop !== before) e.preventDefault();
