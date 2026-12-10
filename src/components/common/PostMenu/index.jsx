@@ -42,6 +42,9 @@ import {
   deletePost,
 } from "@/store/slices/interactionSlice";
 import ConfirmDialog from "@/components/common/ConfirmDialog";
+import copyToClipboard from "@/utils/copyToClipboard";
+import { getEmbedCode, getPostUrl } from "@/utils/postLinks";
+import EmbedDialog from "./EmbedDialog";
 
 function PostMenu({ post }) {
   const { t } = useTranslation();
@@ -49,6 +52,7 @@ function PostMenu({ post }) {
   const [open, setOpen] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [embedOpen, setEmbedOpen] = useState(false);
   const isMe = useSelector((state) => state.auth.user?.id === post.user_id);
   const requireAuth = useRequireAuth();
   const isMuted = useSelector((state) => selectIsMuted(state, post.user));
@@ -72,6 +76,12 @@ function PostMenu({ post }) {
     } catch {
       toast.error(t("common.error"));
     }
+  };
+
+  const getEmbed = async () => {
+    const ok = await copyToClipboard(getEmbedCode(post));
+    if (ok) toast.success(t("postMenu.embedCopied"));
+    setEmbedOpen(true);
   };
 
   const handleOpenChange = (next) => {
@@ -171,7 +181,7 @@ function PostMenu({ post }) {
                 <MenuRow
                   label={t("postMenu.embed")}
                   icon={Braces}
-                  onClick={comingSoon}
+                  onClick={getEmbed}
                 />
               </DropdownMenuGroup>
 
@@ -294,6 +304,8 @@ function PostMenu({ post }) {
         loading={deleting}
         onConfirm={handleConfirmDelete}
       />
+
+      <EmbedDialog post={post} open={embedOpen} onOpenChange={setEmbedOpen} />
     </>
   );
 }

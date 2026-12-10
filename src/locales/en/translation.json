@@ -263,7 +263,12 @@
     "deleteConfirm": "Delete this post? This can't be undone.",
     "deleted": "Post deleted.",
     "deleteTitle": "Delete post?",
-    "deleteDesc": "If you delete this post, you won't be able to restore it."
+    "deleteDesc": "If you delete this post, you won't be able to restore it.",
+    "embedTitle": "Embed code",
+    "embedDesc": "Paste this code into your website to show this post.",
+    "embedCopied": "Embed code copied.",
+    "copyCode": "Copy code",
+    "viewOnThreads": "View on Threads"
   },
   "editPost": {
     "title": "Edit post",

@@ -18,6 +18,7 @@ import Liked from "@/pages/Liked";
 import Saved from "@/pages/Saved";
 import Insights from "@/pages/Insights";
 import Messages from "@/pages/Messages";
+import Embed from "@/pages/Embed";
 
 const routes = [
   {
@@ -27,6 +28,7 @@ const routes = [
       { path: ROUTES.SEARCH, element: <Search /> },
       { path: "/:username", element: <Profile /> },
       { path: "/:username/post/:postId", element: <PostDetail /> },
+      { path: "/embed/:username/post/:postId", element: <Embed /> },
       {
         element: <PrivateRoute />,
         children: [

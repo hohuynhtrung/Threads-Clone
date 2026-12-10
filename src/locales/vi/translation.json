@@ -262,7 +262,12 @@
     "deleteConfirm": "Xóa bài viết này? Bạn không thể hoàn tác thao tác này.",
     "deleted": "Đã xóa bài viết.",
     "deleteTitle": "Xóa bài viết?",
-    "deleteDesc": "Nếu bạn xóa bài viết này, bạn sẽ không thể khôi phục lại."
+    "deleteDesc": "Nếu bạn xóa bài viết này, bạn sẽ không thể khôi phục lại.",
+    "embedTitle": "Mã nhúng",
+    "embedDesc": "Dán đoạn mã này vào trang web của bạn để hiển thị bài viết.",
+    "embedCopied": "Đã sao chép mã nhúng.",
+    "copyCode": "Sao chép mã",
+    "viewOnThreads": "Xem trên Threads"
   },
   "editPost": {
     "title": "Chỉnh sửa bài viết",

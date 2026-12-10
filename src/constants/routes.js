@@ -10,6 +10,8 @@ export const ROUTES = {
   LIKED: "/liked",
   SAVED: "/saved",
   MESSAGES: "/messages",
+  EMBED_PREFIX: "/embed",
+  embed: (username, postId) => `/embed/@${username}/post/${postId}`,
   profile: (username) => `/@${username}`,
   postDetail: (username, postId) => `/@${username}/post/${postId}`,
 };
