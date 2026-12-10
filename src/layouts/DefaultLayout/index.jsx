@@ -18,7 +18,7 @@ function DefaultLayout() {
   const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
   const { enabled: boardMode } = useBoardMode();
   const { pathname } = useLocation();
-  const wide = pathname === ROUTES.INSIGHTS;
+  const wide = pathname === ROUTES.INSIGHTS || pathname === ROUTES.MESSAGES;
 
   const handleCreate = () => {
     if (isAuthenticated) dispatch(openCreatePost());

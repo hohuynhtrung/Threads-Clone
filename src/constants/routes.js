@@ -9,6 +9,7 @@ export const ROUTES = {
   INSIGHTS: "/insights",
   LIKED: "/liked",
   SAVED: "/saved",
+  MESSAGES: "/messages",
   profile: (username) => `/@${username}`,
   postDetail: (username, postId) => `/@${username}/post/${postId}`,
 };

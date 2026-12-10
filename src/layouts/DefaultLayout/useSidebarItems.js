@@ -25,7 +25,13 @@ export default function useSidebarItems() {
       labelKey: "nav.forYou",
     },
     { key: "search", to: ROUTES.SEARCH, icon: Search, labelKey: "Search" },
-    { key: "messages", icon: Send, labelKey: "nav.messages" },
+    {
+      key: "messages",
+      to: ROUTES.MESSAGES,
+      icon: Send,
+      fillWhenActive: true,
+      labelKey: "nav.messages",
+    },
     {
       key: "activity",
       to: ROUTES.ACTIVITY,

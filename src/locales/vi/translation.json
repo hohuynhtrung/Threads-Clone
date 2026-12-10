@@ -305,5 +305,14 @@
     "timeZoneNote": "Hiển thị theo múi giờ hiện tại của bạn ({{zone}})",
     "noData": "Chưa có dữ liệu",
     "viewersCount": "{{count}} người xem"
+  },
+  "messages": {
+    "inbox": "Hộp thư",
+    "requests": "Yêu cầu",
+    "noMessages": "Chưa có tin nhắn",
+    "noRequests": "Chưa có yêu cầu",
+    "emptyTitle": "Trò chuyện chân thật qua tin nhắn trực tiếp",
+    "emptyDesc": "Bắt đầu cuộc trò chuyện riêng, gửi thread và nhiều hơn nữa.",
+    "newMessage": "Tin nhắn mới"
   }
 }

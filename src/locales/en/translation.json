@@ -306,5 +306,14 @@
     "timeZoneNote": "Shown in your current time zone ({{zone}})",
     "noData": "No data yet",
     "viewersCount": "{{count}} viewers"
+  },
+  "messages": {
+    "inbox": "Inbox",
+    "requests": "Requests",
+    "noMessages": "No messages yet",
+    "noRequests": "No requests yet",
+    "emptyTitle": "Keep it real in direct messages",
+    "emptyDesc": "Start a side conversation, send threads and more.",
+    "newMessage": "New message"
   }
 }
