@@ -7,16 +7,11 @@
     <title>threads-clone</title>
     <script>
       (function () {
-        try {
-          var stored = localStorage.getItem("threads-theme");
-          var theme = ["light", "dark"].includes(stored)
-            ? stored
-            : window.matchMedia("(prefers-color-scheme: dark)").matches
-              ? "dark"
-              : "light";
-          document.documentElement.classList.add(theme);
-          document.documentElement.style.colorScheme = theme;
-        } catch (e) {}
+        var p = new URLSearchParams(window.location.search).get("p");
+        if (p) {
+          var base = "%BASE_URL%".replace(/\/$/, "");
+          window.history.replaceState(null, "", base + p);
+        }
       })();
     </script>
   </head>
