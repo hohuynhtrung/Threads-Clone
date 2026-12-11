@@ -10,7 +10,7 @@ export default function useNavItems({ onCreate }) {
       key: "home",
       to: ROUTES.HOME,
       icon: Home,
-      labelKey: "nav.home",
+      labelKey: "Home",
       end: true,
     },
     { key: "search", to: ROUTES.SEARCH, icon: Search, labelKey: "Search" },

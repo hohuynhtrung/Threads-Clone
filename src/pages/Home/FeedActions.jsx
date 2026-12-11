@@ -25,8 +25,8 @@ function FeedActions() {
       </button>
       <button
         type="button"
-        aria-label={t("nav.create")}
-        title={t("nav.create")}
+        aria-label={t("Create")}
+        title={t("Create")}
         onClick={() => dispatch(openCreatePost())}
         className={buttonClass}
       >

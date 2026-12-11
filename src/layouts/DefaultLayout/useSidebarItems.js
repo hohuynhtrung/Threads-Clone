@@ -22,7 +22,7 @@ export default function useSidebarItems() {
       end: true,
       icon: Home,
       fillWhenActive: true,
-      labelKey: "nav.forYou",
+      labelKey: "ForYou",
     },
     { key: "search", to: ROUTES.SEARCH, icon: Search, labelKey: "Search" },
     {
@@ -30,7 +30,7 @@ export default function useSidebarItems() {
       to: ROUTES.MESSAGES,
       icon: Send,
       fillWhenActive: true,
-      labelKey: "nav.messages",
+      labelKey: "Messages",
     },
     {
       key: "activity",
@@ -49,7 +49,7 @@ export default function useSidebarItems() {
       to: ROUTES.INSIGHTS,
       icon: ChartNoAxesColumn,
       fillWhenActive: true,
-      labelKey: "nav.insights",
+      labelKey: "Insights",
     },
   ];
 

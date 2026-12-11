@@ -34,7 +34,7 @@ function Home() {
   });
 
   return (
-    <PageContainer title={t("nav.forYou")} actions={<FeedActions />}>
+    <PageContainer title={t("ForYou")} actions={<FeedActions />}>
       {isAuthenticated && <Composer />}
 
       {isInitialLoading &&

@@ -38,7 +38,7 @@ function MoreMenu({ side = "right", icon: TriggerIcon = Menu, className }) {
           variant="ghost"
           size="icon"
           className={cn("size-12", className)}
-          aria-label={t("nav.more")}
+          aria-label={t("More")}
         >
           <TriggerIcon className="size-6" />
         </Button>

@@ -12,7 +12,7 @@ function Insights() {
   if (inColumn) {
     return (
       <PageContainer
-        title={t("nav.insights")}
+        title={t("Insights")}
         actions={<ColumnMenu columnKey="insights" />}
       >
         <InsightsList />
@@ -24,7 +24,7 @@ function Insights() {
     <div className="grid min-h-dvh lg:grid-cols-[minmax(360px,420px)_1fr]">
       <div className="lg:border-r">
         <h1 className="flex h-14 items-center px-6 text-[22px] font-semibold">
-          {t("nav.insights")}
+          {t("Insights")}
         </h1>
         <InsightsList />
       </div>

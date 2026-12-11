@@ -37,8 +37,8 @@ function InsightsList() {
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={t("nav.search")}
-            aria-label={t("nav.search")}
+            placeholder={t("Search")}
+            aria-label={t("Search")}
             className="placeholder:text-muted-foreground min-w-0 flex-1 bg-transparent text-[15px] outline-none"
           />
         </label>

@@ -33,8 +33,8 @@ function Sidebar({ items, onCreate }) {
               ))}
               <button
                 type="button"
-                aria-label={t("nav.create")}
-                title={t("nav.create")}
+                aria-label={t("Create")}
+                title={t("Create")}
                 onClick={onCreate}
                 className="bg-foreground text-background mt-2 flex size-12 items-center justify-center rounded-xl transition-opacity hover:opacity-90"
               >

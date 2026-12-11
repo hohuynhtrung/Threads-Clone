@@ -21,8 +21,8 @@ function ColumnMenu({ columnKey }) {
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          aria-label={t("nav.more")}
-          title={t("nav.more")}
+          aria-label={t("More")}
+          title={t("More")}
           className="hover:bg-accent/60 flex size-10 items-center justify-center rounded-full"
         >
           <CircleEllipsis className="size-6" strokeWidth={1.75} />

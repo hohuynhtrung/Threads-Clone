@@ -39,7 +39,7 @@ function Search() {
 
   return (
     <PageContainer
-      title={t("nav.search")}
+      title={t("Search")}
       headerContent={
         <SearchField value={text} onChange={handleChange} onSubmit={commit} />
       }

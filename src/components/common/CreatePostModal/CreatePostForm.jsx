@@ -156,7 +156,7 @@ function CreatePostForm() {
           </button>
           <button
             type="button"
-            aria-label={t("nav.more")}
+            aria-label={t("More")}
             onClick={comingSoon}
             className="hover:bg-accent/60 flex size-9 items-center justify-center rounded-full"
           >

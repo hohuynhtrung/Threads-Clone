@@ -17,7 +17,7 @@ function Messages() {
       {/* Khung trái: danh sách hội thoại */}
       <div className="flex flex-col lg:border-r">
         <header className="flex h-14 items-center justify-between px-6">
-          <h1 className="text-[22px] font-semibold">{t("nav.messages")}</h1>
+          <h1 className="text-[22px] font-semibold">{t("Messages")}</h1>
           <button
             type="button"
             aria-label={t("messages.newMessage")}
@@ -35,8 +35,8 @@ function Messages() {
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={t("nav.search")}
-              aria-label={t("nav.search")}
+              placeholder={t("Search")}
+              aria-label={t("Search")}
               className="placeholder:text-muted-foreground min-w-0 flex-1 bg-transparent text-[15px] outline-none"
             />
           </label>

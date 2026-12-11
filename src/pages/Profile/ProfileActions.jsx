@@ -30,7 +30,7 @@ function ProfileActions() {
       ) : (
         <button
           type="button"
-          aria-label={t("nav.more")}
+          aria-label={t("More")}
           onClick={() => toast.info(t("common.comingSoon"))}
           className={buttonClass}
         >
