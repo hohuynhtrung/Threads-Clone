@@ -51,6 +51,9 @@ const authService = {
 
   saveColumns: async (columns) =>
     (await httpRequest.post("/auth/columns", { _method: "PUT", columns })).data,
+
+  deleteAccount: async () =>
+    (await httpRequest.post("/auth/account", { _method: "DELETE" })).data,
 };
 
 export default authService;

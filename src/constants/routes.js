@@ -11,6 +11,7 @@ export const ROUTES = {
   SAVED: "/saved",
   MESSAGES: "/messages",
   EMBED_PREFIX: "/embed",
+  SETTINGS: "/settings",
   embed: (username, postId) => `/embed/@${username}/post/${postId}`,
   profile: (username) => `/@${username}`,
   postDetail: (username, postId) => `/@${username}/post/${postId}`,

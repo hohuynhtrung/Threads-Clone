@@ -1,4 +1,4 @@
-import { Menu, Palette, Languages } from "lucide-react";
+import { Menu, Palette, Languages, Settings } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
@@ -48,7 +48,7 @@ function MoreMenu({ side = "right", icon: TriggerIcon = Menu, className }) {
         <DropdownMenuSub>
           <DropdownMenuSubTrigger>
             <Palette className="mr-2 size-4" />
-            {t("more.appearance")}
+            {t("Appearance")}
           </DropdownMenuSubTrigger>
           <DropdownMenuSubContent>
             <DropdownMenuRadioGroup value={theme} onValueChange={setTheme}>
@@ -68,7 +68,7 @@ function MoreMenu({ side = "right", icon: TriggerIcon = Menu, className }) {
         <DropdownMenuSub>
           <DropdownMenuSubTrigger>
             <Languages className="mr-2 size-4" />
-            {t("more.language")}
+            {t("Language")}
           </DropdownMenuSubTrigger>
           <DropdownMenuSubContent>
             <DropdownMenuRadioGroup
@@ -84,15 +84,22 @@ function MoreMenu({ side = "right", icon: TriggerIcon = Menu, className }) {
         </DropdownMenuSub>
 
         <DropdownMenuSeparator />
+
+        {isAuthenticated && (
+          <DropdownMenuItem onClick={() => navigate(ROUTES.SETTINGS)}>
+            <Settings className="mr-2 size-4" />
+            {t("Settings")}
+          </DropdownMenuItem>
+        )}
         {isAuthenticated ? (
           <DropdownMenuItem onClick={() => dispatch(logout())}>
             <LogOut className="mr-2 size-4" />
-            {t("more.logout")}
+            {t("Logout")}
           </DropdownMenuItem>
         ) : (
           <DropdownMenuItem onClick={() => navigate(ROUTES.LOGIN)}>
             <LogIn className="mr-2 size-4" />
-            {t("more.login")}
+            {t("Login")}
           </DropdownMenuItem>
         )}
       </DropdownMenuContent>

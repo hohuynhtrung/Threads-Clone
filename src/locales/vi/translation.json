@@ -10,7 +10,8 @@
     "appearance": "Giao diện",
     "language": "Ngôn ngữ",
     "login": "Đăng nhập",
-    "logout": "Đăng xuất"
+    "logout": "Đăng xuất",
+    "settings": "Cài đặt"
   },
   "auth": {
     "loginTitle": "Đăng nhập vào Threads",
@@ -323,5 +324,15 @@
   "loginPrompt": {
     "title": "Nói nhiều hơn với Threads",
     "desc": "Tham gia Threads để chia sẻ suy nghĩ, biết chuyện gì đang diễn ra, theo dõi những người bạn quan tâm và nhiều hơn nữa."
+  },
+  "settings": {
+    "title": "Cài đặt",
+    "account": "Tài khoản",
+    "deleteTitle": "Xóa tài khoản",
+    "deleteHint": "Toàn bộ dữ liệu của bạn sẽ bị xóa vĩnh viễn và không thể khôi phục.",
+    "deleteAccount": "Xóa tài khoản",
+    "confirmTitle": "Xóa tài khoản?",
+    "confirmDesc": "Hành động này sẽ xóa vĩnh viễn tài khoản, bài viết và dữ liệu của bạn. Bạn không thể hoàn tác.",
+    "deleted": "Tài khoản của bạn đã được xóa."
   }
 }

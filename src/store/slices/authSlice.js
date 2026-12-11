@@ -73,6 +73,19 @@ export const logout = createAsyncThunk("auth/logout", async () => {
   }
 });
 
+export const deleteAccount = createAsyncThunk(
+  "auth/deleteAccount",
+  async (_, { dispatch, rejectWithValue }) => {
+    try {
+      await authService.deleteAccount();
+    } catch (error) {
+      return rejectWithValue(getApiError(error));
+    }
+    tokenStorage.clear();
+    dispatch(clearAuth());
+  },
+);
+
 export const updateProfile = createAsyncThunk(
   "auth/updateProfile",
   async (payload, { rejectWithValue }) => {

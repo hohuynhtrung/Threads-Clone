@@ -19,6 +19,7 @@ import Saved from "@/pages/Saved";
 import Insights from "@/pages/Insights";
 import Messages from "@/pages/Messages";
 import Embed from "@/pages/Embed";
+import Settings from "@/pages/Settings";
 
 const routes = [
   {
@@ -37,6 +38,7 @@ const routes = [
           { path: ROUTES.INSIGHTS, element: <Insights /> },
           { path: ROUTES.LIKED, element: <Liked /> },
           { path: ROUTES.SAVED, element: <Saved /> },
+          { path: ROUTES.SETTINGS, element: <Settings /> },
         ],
       },
     ],
