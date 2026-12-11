@@ -14,12 +14,13 @@ export default function useNavItems({ onCreate }) {
       end: true,
     },
     { key: "search", to: ROUTES.SEARCH, icon: Search, labelKey: "Search" },
-    { key: "create", icon: Plus, labelKey: "nav.create", onClick: onCreate },
+    { key: "create", icon: Plus, labelKey: "Create Post", onClick: onCreate },
     {
       key: "activity",
       to: ROUTES.ACTIVITY,
       icon: Heart,
       labelKey: "Activity",
+      onClick: onCreate,
     },
     {
       key: "profile",

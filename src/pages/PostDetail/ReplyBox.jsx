@@ -12,6 +12,8 @@ import postService from "@/services/postService";
 import { POST_MAX_LENGTH, createPostSchema } from "@/validations/postSchema";
 import applyServerErrors from "@/utils/applyServerErrors";
 import getApiError from "@/utils/getApiError";
+import { useDispatch } from "react-redux";
+import { openLoginPrompt } from "@/store/slices/uiSlice";
 
 function ReplyBox({ post, onCreated }) {
   const { t } = useTranslation();
@@ -19,6 +21,7 @@ function ReplyBox({ post, onCreated }) {
   const user = useSelector((state) => state.auth.user);
   const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
   const textareaRef = useRef(null);
+  const dispatch = useDispatch();
 
   const {
     register,
@@ -60,17 +63,16 @@ function ReplyBox({ post, onCreated }) {
     }
   };
 
-  // Khách: chuyển sang đăng nhập, xong quay lại đúng trang này
   if (!isAuthenticated) {
     return (
       <div className="px-5 pb-4">
-        <Link
-          to={ROUTES.LOGIN}
-          state={{ from: location }}
-          className="bg-muted/50 text-muted-foreground block rounded-full border px-5 py-3 text-[15px]"
+        <button
+          type="button"
+          onClick={() => dispatch(openLoginPrompt())}
+          className="bg-muted/50 text-muted-foreground block w-full rounded-full border px-5 py-3 text-left text-[15px]"
         >
           {t("postDetail.loginToReply")}
-        </Link>
+        </button>
       </div>
     );
   }

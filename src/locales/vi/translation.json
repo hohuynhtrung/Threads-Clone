@@ -319,5 +319,9 @@
     "emptyTitle": "Trò chuyện chân thật qua tin nhắn trực tiếp",
     "emptyDesc": "Bắt đầu cuộc trò chuyện riêng, gửi thread và nhiều hơn nữa.",
     "newMessage": "Tin nhắn mới"
+  },
+  "loginPrompt": {
+    "title": "Nói nhiều hơn với Threads",
+    "desc": "Tham gia Threads để chia sẻ suy nghĩ, biết chuyện gì đang diễn ra, theo dõi những người bạn quan tâm và nhiều hơn nữa."
   }
 }

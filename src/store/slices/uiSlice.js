@@ -8,6 +8,7 @@ const uiSlice = createSlice({
     quoteTarget: null,
     editPostOpen: false,
     editTarget: null,
+    loginPromptOpen: false,
   },
   reducers: {
     openCreatePost(state) {
@@ -28,6 +29,12 @@ const uiSlice = createSlice({
     closeEditPost(state) {
       state.editPostOpen = false;
     },
+    openLoginPrompt(state) {
+      state.loginPromptOpen = true;
+    },
+    closeLoginPrompt(state) {
+      state.loginPromptOpen = false;
+    },
   },
   extraReducers: (builder) => {
     const reset = (state) => {
@@ -35,6 +42,7 @@ const uiSlice = createSlice({
       state.quoteTarget = null;
       state.editPostOpen = false;
       state.editTarget = null;
+      state.loginPromptOpen = false;
     };
     builder.addCase(logout.fulfilled, reset).addCase(clearAuth, reset);
   },
@@ -46,5 +54,7 @@ export const {
   closeCreatePost,
   openEditPost,
   closeEditPost,
+  openLoginPrompt,
+  closeLoginPrompt,
 } = uiSlice.actions;
 export default uiSlice.reducer;

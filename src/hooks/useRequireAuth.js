@@ -1,21 +1,19 @@
 import { useCallback } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-import { useSelector } from "react-redux";
-import { ROUTES } from "@/constants/routes";
+import { useDispatch, useSelector } from "react-redux";
+import { openLoginPrompt } from "@/store/slices/uiSlice";
 
 export default function useRequireAuth() {
+  const dispatch = useDispatch();
   const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
-  const navigate = useNavigate();
-  const location = useLocation();
 
   return useCallback(
     (action) => {
       if (!isAuthenticated) {
-        navigate(ROUTES.LOGIN, { state: { from: location } });
+        dispatch(openLoginPrompt());
         return;
       }
       action();
     },
-    [isAuthenticated, navigate, location],
+    [isAuthenticated, dispatch],
   );
 }
