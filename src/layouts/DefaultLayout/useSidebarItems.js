@@ -54,7 +54,7 @@ export default function useSidebarItems() {
   ];
 
   const feedItems = [
-    { key: "following", labelKey: "sidebar.following" },
+    { key: "following", to: ROUTES.FOLLOWING, labelKey: "sidebar.following" },
     {
       key: "saved",
       to: ROUTES.SAVED,

@@ -223,7 +223,9 @@
     "likedEmptyTitle": "No liked posts yet",
     "likedEmptyDesc": "Posts you like will show up here.",
     "savedEmptyTitle": "No saved posts yet",
-    "savedEmptyDesc": "Save posts to revisit later and they'll show up here."
+    "savedEmptyDesc": "Save posts to revisit later and they'll show up here.",
+    "followingEmptyTitle": "No posts from people you follow",
+    "followingEmptyDesc": "Follow more people and their posts will show up here."
   },
   "columns": {
     "addTitle": "Add a column",

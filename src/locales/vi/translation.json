@@ -222,7 +222,9 @@
     "likedEmptyTitle": "Chưa có bài viết nào được thích",
     "likedEmptyDesc": "Những bài bạn thích sẽ xuất hiện ở đây.",
     "savedEmptyTitle": "Chưa có bài viết nào được lưu",
-    "savedEmptyDesc": "Lưu bài viết để xem lại sau, chúng sẽ xuất hiện ở đây."
+    "savedEmptyDesc": "Lưu bài viết để xem lại sau, chúng sẽ xuất hiện ở đây.",
+    "followingEmptyTitle": "Chưa có bài viết từ người bạn theo dõi",
+    "followingEmptyDesc": "Theo dõi thêm người khác để bài viết của họ xuất hiện ở đây."
   },
   "columns": {
     "addTitle": "Thêm cột",
