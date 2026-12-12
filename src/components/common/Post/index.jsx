@@ -13,6 +13,7 @@ import PostMenu from "@/components/common/PostMenu";
 import usePostContent from "@/hooks/usePostContent";
 import MutedNotice from "./MutedNotice";
 import { selectIsDeleted } from "@/store/slices/interactionSlice";
+import UserHoverCard from "@/components/common/UserHoverCard";
 
 function Post({
   post,
@@ -68,12 +69,14 @@ function Post({
 
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1.5">
-          <Link
-            to={ROUTES.profile(user.username)}
-            className="truncate text-[15px] font-semibold hover:underline"
-          >
-            {user.username}
-          </Link>
+          <UserHoverCard user={user}>
+            <Link
+              to={ROUTES.profile(user.username)}
+              className="truncate text-[15px] font-semibold hover:underline"
+            >
+              {user.username}
+            </Link>
+          </UserHoverCard>
           {user.verified && <VerifiedBadge />}
           <Link
             to={detailPath}

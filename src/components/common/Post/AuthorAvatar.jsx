@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import UserAvatar from "@/components/common/UserAvatar";
 import { ROUTES } from "@/constants/routes";
 import useFollow from "@/hooks/useFollow";
+import UserHoverCard from "@/components/common/UserHoverCard";
 
 function AuthorAvatar({ user, className = "size-10", hideFollow = false }) {
   const { t } = useTranslation();
@@ -11,9 +12,11 @@ function AuthorAvatar({ user, className = "size-10", hideFollow = false }) {
 
   return (
     <div className="relative shrink-0 self-start">
-      <Link to={ROUTES.profile(user.username)}>
-        <UserAvatar user={user} className={className} />
-      </Link>
+      <UserHoverCard user={user}>
+        <Link to={ROUTES.profile(user.username)}>
+          <UserAvatar user={user} className={className} />
+        </Link>
+      </UserHoverCard>
       {!hideFollow && !isMe && !isFollowed && (
         <button
           type="button"

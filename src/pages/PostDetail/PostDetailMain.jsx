@@ -11,6 +11,7 @@ import PostMenu from "@/components/common/PostMenu";
 import usePostContent from "@/hooks/usePostContent";
 import { useSelector } from "react-redux";
 import MutedNotice from "@/components/common/Post/MutedNotice";
+import UserHoverCard from "@/components/common/UserHoverCard";
 
 function PostDetailMain({ post }) {
   const { t, i18n } = useTranslation();
@@ -25,12 +26,14 @@ function PostDetailMain({ post }) {
       <div className="flex items-center gap-3">
         <AuthorAvatar user={user} />
         <div className="flex min-w-0 flex-1 items-center gap-1.5">
-          <Link
-            to={ROUTES.profile(user.username)}
-            className="truncate text-[15px] font-semibold hover:underline"
-          >
-            {user.username}
-          </Link>
+          <UserHoverCard user={user}>
+            <Link
+              to={ROUTES.profile(user.username)}
+              className="truncate text-[15px] font-semibold hover:underline"
+            >
+              {user.username}
+            </Link>
+          </UserHoverCard>
           {user.verified && <VerifiedBadge />}
           <span className="text-muted-foreground shrink-0 text-sm">
             {formatTimeAgo(post.created_at, t, i18n.resolvedLanguage)}
