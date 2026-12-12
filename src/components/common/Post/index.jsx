@@ -99,7 +99,7 @@ function Post({
           </p>
         )}
 
-        <PostMedia urls={post.media_urls} />
+        <PostMedia urls={post.media_urls} post={post} />
 
         {post.is_quote && originalPost && <QuotedPost post={originalPost} />}
 

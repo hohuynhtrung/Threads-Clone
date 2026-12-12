@@ -189,7 +189,8 @@
     "noFollowersList": "Chưa có người theo dõi.",
     "noFollowingList": "Chưa theo dõi ai.",
     "noResults": "Không tìm thấy kết quả.",
-    "noReposts": "Chưa có bài đăng lại nào."
+    "noReposts": "Chưa có bài đăng lại nào.",
+    "viewAvatar": "Xem ảnh đại diện"
   },
   "editProfile": {
     "description": "Chỉnh sửa thông tin trang cá nhân",
@@ -336,5 +337,11 @@
     "confirmTitle": "Xóa tài khoản?",
     "confirmDesc": "Hành động này sẽ xóa vĩnh viễn tài khoản, bài viết và dữ liệu của bạn. Bạn không thể hoàn tác.",
     "deleted": "Tài khoản của bạn đã được xóa."
+  },
+  "mediaViewer": {
+    "close": "Đóng",
+    "prev": "Ảnh trước",
+    "next": "Ảnh tiếp theo",
+    "count": "{{current}} / {{total}}"
   }
 }

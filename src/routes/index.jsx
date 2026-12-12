@@ -21,6 +21,7 @@ import Messages from "@/pages/Messages";
 import Embed from "@/pages/Embed";
 import Settings from "@/pages/Settings";
 import Following from "@/pages/Following";
+import MediaViewer from "@/pages/MediaViewer";
 
 const routes = [
   {
@@ -31,6 +32,7 @@ const routes = [
       { path: "/:username", element: <Profile /> },
       { path: "/:username/post/:postId", element: <PostDetail /> },
       { path: "/embed/:username/post/:postId", element: <Embed /> },
+      { path: "/:username/post/:postId/media", element: <MediaViewer /> },
       {
         element: <PrivateRoute />,
         children: [

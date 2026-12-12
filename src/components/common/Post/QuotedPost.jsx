@@ -30,7 +30,7 @@ function QuotedPost({ post }) {
           {post.content}
         </p>
       )}
-      <PostMedia urls={post.media_urls} compact />
+      <PostMedia urls={post.media_urls} compact post={post} />
     </div>
   );
 }

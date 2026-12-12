@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Bell, Ellipsis } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -6,6 +7,7 @@ import VerifiedBadge from "@/components/common/Post/VerifiedBadge";
 import { Button } from "@/components/ui/button";
 import formatCount from "@/utils/formatCount";
 import FollowButton from "@/components/common/FollowButton";
+import ImageLightbox from "@/components/common/ImageLightbox";
 
 const buttonClass = "h-9 flex-1 rounded-xl text-[15px] font-semibold";
 
@@ -18,6 +20,7 @@ function ProfileHeader({
 }) {
   const { t } = useTranslation();
   const comingSoon = () => toast.info(t("common.comingSoon"));
+  const [avatarOpen, setAvatarOpen] = useState(false);
 
   return (
     <section className="px-6 pt-5">
@@ -34,7 +37,25 @@ function ProfileHeader({
             </p>
           )}
         </div>
-        <UserAvatar user={user} className="size-21 shrink-0" />
+        {user.avatar_url ? (
+          <button
+            type="button"
+            onClick={() => setAvatarOpen(true)}
+            aria-label={t("profile.viewAvatar")}
+            className="shrink-0 cursor-zoom-in rounded-full"
+          >
+            <UserAvatar user={user} className="size-21" />
+          </button>
+        ) : (
+          <UserAvatar user={user} className="size-21 shrink-0" />
+        )}
+        {avatarOpen && (
+          <ImageLightbox
+            src={user.avatar_url}
+            alt={user.username}
+            onClose={() => setAvatarOpen(false)}
+          />
+        )}
       </div>
 
       <div className="mt-4 flex items-center justify-between">

@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Loader2 } from "lucide-react";
 import AppRoutes from "@/routes";
 import { Toaster } from "@/components/ui/sonner";
+import GlobalModals from "@/components/common/GlobalModals";
 import { AUTH_LOGOUT_EVENT } from "@/constants/storage";
 import { clearAuth, initAuth } from "@/store/slices/authSlice";
 import { fetchColumns } from "@/store/slices/columnsSlice";
@@ -29,7 +30,10 @@ function App() {
   return (
     <>
       {isInitialized ? (
-        <AppRoutes />
+        <>
+          <AppRoutes />
+          <GlobalModals />
+        </>
       ) : (
         <div className="bg-background flex min-h-screen items-center justify-center">
           <Loader2 className="text-muted-foreground size-8 animate-spin" />

@@ -13,7 +13,7 @@ import { useSelector } from "react-redux";
 import MutedNotice from "@/components/common/Post/MutedNotice";
 import UserHoverCard from "@/components/common/UserHoverCard";
 
-function PostDetailMain({ post }) {
+function PostDetailMain({ post, hideMedia = false }) {
   const { t, i18n } = useTranslation();
   const { user, original_post: originalPost } = post;
   const content = usePostContent(post);
@@ -48,7 +48,7 @@ function PostDetailMain({ post }) {
         </p>
       )}
 
-      <PostMedia urls={post.media_urls} />
+      {!hideMedia && <PostMedia urls={post.media_urls} post={post} />}
 
       {post.is_quote && originalPost && <QuotedPost post={originalPost} />}
 

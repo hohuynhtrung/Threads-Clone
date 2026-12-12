@@ -8,10 +8,7 @@ import Sidebar from "./Sidebar";
 import useNavItems from "./useNavItems";
 import { ROUTES } from "@/constants/routes";
 import { openCreatePost, openLoginPrompt } from "@/store/slices/uiSlice";
-import CreatePostModal from "@/components/common/CreatePostModal";
 import useBoardMode from "@/hooks/useBoardMode";
-import EditPostModal from "@/components/common/EditPostModal";
-import LoginPromptModal from "@/components/common/LoginPromptModal";
 
 function DefaultLayout() {
   const dispatch = useDispatch();
@@ -49,9 +46,6 @@ function DefaultLayout() {
 
       {isAuthenticated && !boardMode && !wide && <RightSidebar />}
       <BottomNav items={items} />
-      {isAuthenticated && <CreatePostModal />}
-      {isAuthenticated && <EditPostModal />}
-      <LoginPromptModal />
     </div>
   );
 }

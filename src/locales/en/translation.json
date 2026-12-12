@@ -189,7 +189,8 @@
     "noFollowersList": "No followers yet.",
     "noFollowingList": "Not following anyone yet.",
     "noResults": "No results found.",
-    "noReposts": "No reposts yet."
+    "noReposts": "No reposts yet.",
+    "viewAvatar": "View profile photo"
   },
   "editProfile": {
     "description": "Edit your profile information",
@@ -337,5 +338,11 @@
     "confirmTitle": "Delete account?",
     "confirmDesc": "This permanently deletes your account, posts and data. You can't undo this.",
     "deleted": "Your account has been deleted."
+  },
+  "mediaViewer": {
+    "close": "Close",
+    "prev": "Previous photo",
+    "next": "Next photo",
+    "count": "{{current}} / {{total}}"
   }
 }

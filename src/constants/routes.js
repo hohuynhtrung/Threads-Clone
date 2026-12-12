@@ -16,4 +16,5 @@ export const ROUTES = {
   embed: (username, postId) => `/embed/@${username}/post/${postId}`,
   profile: (username) => `/@${username}`,
   postDetail: (username, postId) => `/@${username}/post/${postId}`,
+  postMedia: (username, postId) => `/@${username}/post/${postId}/media`,
 };
